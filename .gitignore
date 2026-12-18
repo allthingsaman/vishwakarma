@@ -1,0 +1,13 @@
+# Design records and screenshots (DesignKaro): stay on the laptop
+.designkaro/
+
+# Anything private, keys and logins never belong here
+private/
+*.env
+.env*
+.claude/settings.local.json
+
+# Clutter
+node_modules/
+.DS_Store
+Thumbs.db
