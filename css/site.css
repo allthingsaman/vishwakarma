@@ -35,6 +35,7 @@
   background: transparent; border: var(--rule) solid var(--line-2); border-radius: var(--radius-1);
   color: var(--text); cursor: pointer;
 }
+html:not(.has-menu) .menu-button { display: none; }   /* without script: the links stay in the page, no button */
 @media (max-width: 59.99rem) {
   .has-menu .site-nav {
     position: absolute; inset: 100% 0 auto; z-index: var(--z-overlay);
@@ -87,6 +88,9 @@
   .hero__title br { display: none; }
 }
 html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-hero-after] { visibility: hidden; }
+/* On phones the lead is the largest thing on the first screen: it is there at once and never waits for the script
+   (Google counts the time the largest thing appears; waiting cost 4 s on a slow phone). */
+@media (max-width: 39.99rem) { html.motion-wait .hero__lead { visibility: visible; } }
 .line-mask, .word-mask { padding-bottom: 0.15em; margin-bottom: -0.15em; }
 
 .hero__lead { margin-top: var(--space-l); font-size: var(--step-1); color: var(--text-2); max-width: 30em; }

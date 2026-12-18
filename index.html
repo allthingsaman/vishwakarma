@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
   <script>
+    document.documentElement.classList.add("has-menu");   // the phone menu folds before the first paint: no jump when site.js arrives
     // Hold the opening back until the motion script has prepared it; never under reduced motion, never over 2 s.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("motion-wait");
@@ -54,7 +55,7 @@
         </svg>
         <span class="brand__name" translate="no">Vishwakarma</span>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
       <nav id="site-menu" class="site-nav" aria-label="Main">
         <ul role="list">
           <li><a href="#journey">How it works</a></li>

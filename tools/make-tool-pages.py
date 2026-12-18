@@ -151,6 +151,7 @@ def head(slug, title, desc, scripts=""):
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("has-menu")   // the phone menu folds before the first paint: no jump when site.js arrives</script>
   <script src="js/site.js" defer></script>{scripts}
 </head>
 <body>

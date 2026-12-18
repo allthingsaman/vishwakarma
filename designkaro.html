@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.add("has-menu")   // the phone menu folds before the first paint: no jump when site.js arrives</script>
   <script src="js/site.js" defer></script>
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/Draggable.min.js" defer></script>
@@ -46,7 +47,7 @@
         </svg>
         <span class="brand__name" translate="no">Vishwakarma</span>
       </a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
       <nav id="site-menu" class="site-nav" aria-label="Main">
         <ul role="list">
           <li><a href="./#journey">How it works</a></li>

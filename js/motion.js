@@ -33,7 +33,8 @@
             opacity: 0, scale: 0.6, transformOrigin: "100% 50%", duration: 0.3, ease: "expo.out",
           }, ">-0.05");
       }
-      gsap.from("[data-hero-after]", { autoAlpha: 0, y: 12, duration: 0.6, stagger: 0.08, delay: 0.6, ease: "expo.out" });
+      // Phones: the lead is already there (it never waits), so only the rest fades in.
+      gsap.from(wide ? "[data-hero-after]" : "[data-hero-after]:not(.hero__lead)", { autoAlpha: 0, y: 12, duration: 0.6, stagger: 0.08, delay: 0.6, ease: "expo.out" });
       const title = document.querySelector(".hero__title");
       if (title) {
         // The split follows <br> even when CSS hides it: on phones the lines wrap by themselves instead.
