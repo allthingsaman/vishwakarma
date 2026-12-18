@@ -132,6 +132,8 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 .player__bar span { flex: 1 1 16rem; }
 .player__button { min-width: 7.5rem; }
 .player.is-playing video { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Without script the poster cannot be set, so the <noscript> picture stands in for the video (which could not play) */
+@media (scripting: none) { .player video[data-poster] { display: none; } }   /* a hero video keeps its own poster */
 
 /* ---------- The journey: one video, all the way round ----------
    Stacked (phones, motion off, no script): five steps down a plain line.

@@ -73,10 +73,17 @@
   }
 
   // ---------- Players: one README video each, played once when it is on screen, then back to its poster ----------
-  // <figure class="player"><video muted playsinline preload="none" poster="…" aria-label="…">…</video>
+  // <figure class="player"><video muted playsinline preload="none" … aria-label="…">…</video>
+  //   <noscript><img …></noscript> (the poster waits in data-poster; it is set one screen ahead, below)
   //   <figcaption class="player__bar"><span>…</span></figcaption></figure>
   // In a stage where several share one place (the journey), the motion script says which one is shown,
   // with the events "vk:show" and "vk:hide"; the stage carries the class "is-sequenced".
+  // A poster attribute downloads at once, wherever the video is; data-poster waits until one screen ahead.
+  const posterAhead = "IntersectionObserver" in window && new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.poster = e.target.dataset.poster; posterAhead.unobserve(e.target); }
+  }, { rootMargin: "100% 0px" });
+  document.querySelectorAll("video[data-poster]").forEach((v) => (posterAhead ? posterAhead.observe(v) : (v.poster = v.dataset.poster)));
+
   const label = { idle: "Play", playing: "Pause", paused: "Play", done: "Play again" };
   const players = [...document.querySelectorAll(".player")];
   const watch = new IntersectionObserver((entries) => {

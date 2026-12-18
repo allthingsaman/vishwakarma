@@ -172,15 +172,19 @@
             <div class="feature__media">
               <div class="media-pair">
                 <figure class="media-frame player">
-              <video muted playsinline preload="none" width="800" height="500" poster="media/video/designkaro-route.webp" aria-label="A train line drawn as the page scrolls: the train rides the end of the line, and the count goes from 1 of 7 to 7 of 7 stations as it reaches each one">
+              <!-- dk-allow I9: the poster comes from data-poster one screen ahead (a poster attribute downloads at once, wherever the video is); without script a <noscript> still shows it -->
+              <video muted playsinline preload="none" width="800" height="500" style="aspect-ratio: 800 / 500" data-poster="media/video/designkaro-route.webp" aria-label="A train line drawn as the page scrolls: the train rides the end of the line, and the count goes from 1 of 7 to 7 of 7 stations as it reaches each one">
                 <source src="media/video/designkaro-route.mp4" type="video/mp4">
               </video>
+              <noscript><img class="player__still" src="media/video/designkaro-route.webp" width="800" height="500" alt="A train line drawn as the page scrolls: the train rides the end of the line, and the count goes from 1 of 7 to 7 of 7 stations as it reaches each one"></noscript>
               <figcaption class="player__bar"><span>A route drawn by the scroll.</span></figcaption>
             </figure>
                 <figure class="media-frame player">
-              <video muted playsinline preload="none" width="800" height="500" poster="media/video/designkaro-focus.webp" aria-label="Seven steps sliding sideways while the section holds still; the step nearest the middle is at full strength and a counter reads Step 1 of 7 to Step 7 of 7">
+              <!-- dk-allow I9: the poster comes from data-poster one screen ahead (a poster attribute downloads at once, wherever the video is); without script a <noscript> still shows it -->
+              <video muted playsinline preload="none" width="800" height="500" style="aspect-ratio: 800 / 500" data-poster="media/video/designkaro-focus.webp" aria-label="Seven steps sliding sideways while the section holds still; the step nearest the middle is at full strength and a counter reads Step 1 of 7 to Step 7 of 7">
                 <source src="media/video/designkaro-focus.mp4" type="video/mp4">
               </video>
+              <noscript><img class="player__still" src="media/video/designkaro-focus.webp" width="800" height="500" alt="Seven steps sliding sideways while the section holds still; the step nearest the middle is at full strength and a counter reads Step 1 of 7 to Step 7 of 7"></noscript>
               <figcaption class="player__bar"><span>A sideways section with a focus line.</span></figcaption>
             </figure>
               </div>

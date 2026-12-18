@@ -100,6 +100,11 @@ cp "$VK/EditKaro/docs/media/mascot.png" "$tmp/editkaro.png"
 cp "$VK/Vidur/docs/images/vidur.png" "$tmp/vidur.png"
 for m in clipkaro postkaro designkaro editkaro vidur; do
   ff -i "$tmp/$m.png" -vf "scale='min(480,iw)':-2:flags=lanczos,format=bgra" -c:v libwebp -quality 86 "media/mascots/$m.webp"
+  # Home shows them at 36 to 104 px: 144 px for the small marks, 320 px for the family cards (sharp at 3x)
+  for s in 144 320; do
+    [ "$m" = vidur ] && [ "$s" = 320 ] && continue   # Vidur's own picture is 280 px: the card uses it as it is
+    ff -i "$tmp/$m.png" -vf "scale=$s:-2:flags=lanczos,format=bgra" -c:v libwebp -quality 86 "media/mascots/$m-$s.webp"
+  done
 done
 
 echo; du -sh media; ls -l media/video/*.mp4 | awk '{printf "%7.0f KB  %s\n", $5/1024, $9}'

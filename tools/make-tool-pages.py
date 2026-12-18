@@ -24,15 +24,26 @@ def size(path):
     return int(w), int(h)
 
 
-def video(name, label, caption, cls="feature__media", autoplay=True):
+# A video's poster attribute downloads at once, wherever the video is on the page (about 1 MB on Home). So the
+# poster waits in data-poster and site.js sets it one screen ahead; without script, <noscript> shows the same frame.
+def video(name, label, caption, cls="feature__media", autoplay=True, lead=False):
     src = f"media/video/{name}.mp4"
     w, h = size(src)
     off = "" if autoplay else ' data-autoplay="off"'
     classes = " ".join(dict.fromkeys(f"{cls} media-frame player".split()))
-    return f'''<figure class="{classes}"{off}>
+    if lead:   # the hero's video, in the first screen: the poster attribute, loaded at once like any hero picture
+        return f'''<figure class="{classes}"{off}>
               <video muted playsinline preload="none" width="{w}" height="{h}" poster="media/video/{name}.webp" aria-label="{e(label)}">
                 <source src="{src}" type="video/mp4">
               </video>
+              <figcaption class="player__bar"><span>{caption}</span></figcaption>
+            </figure>'''
+    return f'''<figure class="{classes}"{off}>
+              <!-- dk-allow I9: the poster comes from data-poster one screen ahead (a poster attribute downloads at once, wherever the video is); without script a <noscript> still shows it -->
+              <video muted playsinline preload="none" width="{w}" height="{h}" style="aspect-ratio: {w} / {h}" data-poster="media/video/{name}.webp" aria-label="{e(label)}">
+                <source src="{src}" type="video/mp4">
+              </video>
+              <noscript><img class="player__still" src="media/video/{name}.webp" width="{w}" height="{h}" alt="{e(label)}"></noscript>
               <figcaption class="player__bar"><span>{caption}</span></figcaption>
             </figure>'''
 
@@ -290,7 +301,7 @@ pages[s] = (
            video("clipkaro-live-clipping",
                  "An illustration of live clipping, sped up: a live game stream; below it the recording fills up in 10-minute pieces, the piece with the moment is clipped, and the finished standing clip appears, posted to Shorts, Reels and Facebook about 20 minutes after the moment",
                  "Live clipping, as an illustration, sped up: clips posted while you stream, about 15 to 30 minutes after the moment (the posting is PostKaro's). From ClipKaro's README.",
-                 cls="tool-hero__media"))
+                 cls="tool-hero__media", lead=True))
     + get_it(s, "In Claude Code, opened in the folder where you want ClipKaro, type:",
              [cmd("install this repo: https://github.com/allthingsaman/ClipKaro"),
               say("Then open Claude Code inside the new ClipKaro folder, and give it a video:"),
@@ -377,7 +388,7 @@ pages[s] = (
            video("editkaro-hero",
                  "Before and after, six moments one after another: a raw recording on the left, the finished video on the right, at the same moments",
                  "Real output, not mock-ups: a raw recording on the left, the finished video on the right. From EditKaro's README.",
-                 cls="tool-hero__media"))
+                 cls="tool-hero__media", lead=True))
     + get_it(s, "In Claude Code, opened in the folder where EditKaro should go, type:",
              [cmd("install https://github.com/allthingsaman/EditKaro"),
               say("Then open Claude Code inside the EditKaro folder, and give it your recording:"),
@@ -546,7 +557,7 @@ pages[s] = (
            video("vidur-posts",
                  "Real posts from two Instagram pages Vidur runs: news posts from checked sources, memes and carousels",
                  "Real output from two Instagram pages he runs, not mock-ups. Every card is drawn by his own code. From Vidur's README.",
-                 cls="tool-hero__media"),
+                 cls="tool-hero__media", lead=True),
            note="Named after Vidura, the counsellor in the Mahabharata who told the king the truth, even when the king didn't want to hear it.")
     + get_it(s, "Try his core on your own computer first: it runs without the chat, without internet and without keys. In a terminal:",
              [cmd("git clone https://github.com/allthingsaman/Advisor-Vidur.git\ncd Advisor-Vidur\npip install pyyaml\nmkdir -p private && cp settings/vidur.example.yaml private/vidur.yaml\npython -m vidur check\npython -m unittest"),
@@ -621,7 +632,7 @@ pages[s] = (
            video("designkaro-conference",
                  "A film festival site: the dates set huge on a dark page, then the programme holds still and changes session by session while a playhead steps along a time ruler",
                  "A film festival site (cinematic: the programme plays as you scroll). A made-up business, designed by DesignKaro. From its README.",
-                 cls="tool-hero__media"),
+                 cls="tool-hero__media", lead=True),
            note="Its mascot is a bowerbird: the bird that designs.")
     + get_it(s, "On a Mac or Linux, in a terminal:",
              [cmd("git clone https://github.com/allthingsaman/DesignKaro.git ~/.claude/skills/designkaro"),
@@ -706,7 +717,7 @@ pages[s] = (
            '<a class="btn" href="contact.html?topic=tulika">Help build it</a> <a class="hero__more" href="' + HQ + '/TulikaAI">Read the plan</a>',
            video("tulika-map-film", "Tulika's first test: a map film drawn by code, with place names appearing on a moving map",
                  "The first test: 60 seconds of map film, drawn by code alone and rendered in 44.5 seconds on a laptop. It has no sound.",
-                 cls="tool-hero__media", autoplay=False))
+                 cls="tool-hero__media", autoplay=False, lead=True))
     + section("ways", "Four ways in, one shared path",
               "All four share nine stages: the brief, research, script, look, shot plan, voice, pictures, putting it together, and the check. Only the first two differ for each way in.",
               points([
