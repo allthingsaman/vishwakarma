@@ -1,0 +1,96 @@
+/* DesignKaro · look: custom "Blueprint" (from reel) · 2026-12-18
+   Vishwakarma is the divine architect, so the page is his blueprint: a deep blueprint navy, chalk-white type
+   and line drawings, and the family's own colours from the mascots (the bluebirds' royal blue, their yellow beaks
+   and shoes; Vidur's navy roundel). Yellow is the one signal; blue draws lines, never text.
+   Change the site's colours and fonts here, and only here. */
+
+/* Anek Devanagari (Ek Type, SIL OFL 1.1, fonts/OFL.txt), cut to size by tools/make-fonts.sh.
+   One family for everything: condensed and heavy for headings, normal width for reading. */
+@font-face {
+  font-family: 'Anek'; font-style: normal; font-display: swap;
+  font-weight: 400 800; font-stretch: 75% 100%;
+  src: url('../fonts/anek-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Anek'; font-style: normal; font-display: swap;
+  font-weight: 500 800; font-stretch: 82%;
+  src: url('../fonts/anek-hindi.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+:root {
+  --scheme: dark;
+  --bg: oklch(18.5% 0.048 258);         /* blueprint navy, from Vidur's roundel */
+  --bg-2: oklch(21.5% 0.052 258);
+  --bg-3: oklch(24.5% 0.056 258);
+  --text: oklch(96% 0.012 245);          /* chalk white */
+  --text-2: oklch(85% 0.022 248);
+  --text-3: oklch(76% 0.032 250);
+  --line: oklch(33% 0.055 256);          /* hairlines */
+  --line-2: oklch(58% 0.07 252);         /* the drawing's construction lines */
+  --accent: oklch(88.5% 0.178 95);       /* the bluebirds' yellow (#f8d200) */
+  --on-accent: oklch(18.5% 0.048 258);
+  --band: oklch(88.5% 0.178 95);
+  --on-band: oklch(18.5% 0.048 258);
+  --focus: var(--accent);
+  /* this look's extra colours: each has one job (see the look's card) */
+  --blue: oklch(58% 0.19 256);           /* the bluebirds' royal blue (#0074ec): lines and shapes only, never text */
+  --chalk-faint: oklch(96% 0.012 245 / 0.14); /* the blueprint grid, only inside drawings */
+
+  --font-display: 'Anek', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Anek', system-ui, 'Segoe UI', sans-serif;
+  --font-ui: 'Anek', system-ui, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --weight-display: 760;
+  --stretch-display: 78%;
+  --stretch-body: 100%;
+  --weight-body: 400;
+  --weight-strong: 600;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: clamp(1.3281rem, 1.27rem + 0.258vw, 1.5024rem);
+  --step-2: clamp(1.6602rem, 1.5054rem + 0.688vw, 2.1244rem);
+  --step-3: clamp(2.0752rem, 1.7656rem + 1.376vw, 3.0038rem);
+  --step-4: clamp(2.594rem, 2.0428rem + 2.45vw, 4.2474rem);
+  --step-5: clamp(2.4437rem, 1.2564rem + 5.277vw, 6.0059rem);
+  --step-6: clamp(2.7625rem, 0.8526rem + 8.489vw, 8.4923rem);
+  --leading-body: 1.6;
+  --leading-display: 0.98;
+  --leading-tight: 1.2;
+  --tracking-display: 0;
+  --measure: 31em;  /* about 66 characters of Anek at normal width (checked in the shots) */
+
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-5xl: 8rem;
+  --section: clamp(4rem, 2.3333rem + 7.407vw, 9rem);
+  --gutter: clamp(1rem, 0.3333rem + 2.963vw, 3rem);
+  --container: 82.5rem;
+
+  --radius-1: 0.125rem;
+  --radius-2: 0.25rem;
+  --radius-3: 0.5rem;
+  --shadow: none;
+  --rule: 1px;
+
+  --dur-1: 120ms;  /* press, tick, colour */
+  --dur-2: 220ms;  /* hover, menu, tooltip */
+  --dur-3: 420ms;  /* drawer, modal, accordion */
+  --dur-4: 700ms;  /* an entrance reveal, stagger included */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-heavy: cubic-bezier(0.16, 1, 0.3, 1);  /* big moves: hero, page change */
+
+  --z-raised: 10; --z-sticky: 100; --z-overlay: 200; --z-modal: 300; --z-toast: 400;
+}
