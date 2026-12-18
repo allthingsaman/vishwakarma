@@ -115,6 +115,92 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 .reel__caption span { flex: 1 1 16rem; }
 .reel__control { min-width: 9.5rem; }
 
+/* ---------- Players: a README video with its own Play / Pause button under it ---------- */
+.player video { width: 100%; height: auto; background: var(--bg-2); border-radius: var(--radius-2); }
+.player__bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-xs) var(--space-l); margin-top: var(--space-xs);
+}
+.player__bar span { flex: 1 1 16rem; }
+.player__button { min-width: 7.5rem; }
+.player.is-playing video { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- The journey: one video, all the way round ----------
+   Stacked (phones, motion off, no script): five steps down a plain line.
+   On a wider screen with motion: one stage, held while the five steps take turns (js/motion.js). */
+.journey { border-top: var(--rule) solid var(--line); padding-block: var(--section); }
+.journey__head { display: grid; gap: var(--space-s); margin-bottom: var(--space-2xl); }
+.journey__title { max-width: 22ch; }
+.journey__lead { font-size: var(--step-1); color: var(--text-2); max-width: 36em; }
+.journey__skip { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text-2); }
+.journey__route { display: none; }
+
+.journey__steps {
+  display: grid; gap: var(--space-3xl);
+  border-inline-start: 2px solid var(--line-2); padding-inline-start: var(--space-l);
+}
+.journey__step { display: grid; gap: var(--space-l); align-items: center; }
+.journey__words { display: grid; gap: var(--space-s); align-content: start; }
+.journey__words p:not(.journey__who) { font-size: var(--step-1); color: var(--text-2); }
+.journey__who {
+  display: flex; align-items: center; gap: var(--space-s);
+  font-weight: var(--weight-strong); color: var(--accent);
+}
+.journey__who img { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.journey__n {
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none;
+  border: 2px solid var(--accent); border-radius: 50%; font-size: var(--step--1); line-height: 1;
+}
+.journey__media { justify-self: start; min-width: 0; }
+.journey__media :is(img, video) {
+  width: auto; max-width: 100%; height: auto; max-height: 36rem;
+  border-radius: var(--radius-2); outline: var(--rule) solid var(--line); background: var(--bg-2);
+}
+.journey__media figcaption { margin-top: var(--space-xs); }
+@media (min-width: 60rem) {
+  .journey__step { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-2xl); }
+}
+
+/* The stage */
+.journey.is-sequenced { padding-block: 0; }
+.journey.is-sequenced .journey__frame {
+  min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto; align-content: center; gap: var(--space-l);
+  padding-block: var(--space-l);
+}
+.journey.is-sequenced .journey__head {
+  margin: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--space-xl);
+}
+.journey.is-sequenced .journey__title { font-size: var(--step-3); }
+.journey.is-sequenced .journey__lead { grid-column: 1; font-size: var(--step-0); }
+.journey.is-sequenced .journey__skip { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+
+.journey.is-sequenced .journey__route {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative;
+}
+.journey__route li { display: grid; justify-items: center; gap: var(--space-2xs); }
+.journey__route img {
+  position: relative; z-index: 1; width: 3.5rem; height: 3.5rem; object-fit: contain; padding: 0.25rem;
+  border-radius: 50%; background: var(--bg); outline: 2px solid var(--line);
+  opacity: 0.55; transition: opacity var(--dur-2) var(--ease-out);
+}
+.journey__route span { font-size: var(--step--1); color: var(--text-3); }
+.journey__route li.is-reached img { opacity: 1; outline-color: var(--accent); }
+.journey__route li.is-reached span { color: var(--text); }
+.journey__route .journey__line {
+  position: absolute; inset: 1.75rem 10% auto; height: 2px; background: var(--line-2); display: block;
+}
+.journey__fill { position: absolute; inset: 0; background: var(--accent); transform-origin: 0 50%; }
+
+.journey.is-sequenced .journey__steps { border: 0; padding: 0; gap: 0; }
+.journey.is-sequenced .journey__step { grid-area: 1 / 1; }
+.journey.is-sequenced .journey__step:not(.is-current) { pointer-events: none; }
+.journey.is-sequenced .journey__who img { display: none; }
+.journey.is-sequenced .journey__media :is(img, video) { max-height: clamp(12rem, 100svh - 30rem, 30rem); }
+@media (min-width: 60rem) {
+  .journey.is-sequenced .journey__media :is(img, video) { max-height: clamp(14rem, 100svh - 23rem, 38rem); }
+}
+
 /* ---------- Footer (Mast: the name set across the width) ---------- */
 .site-footer { border-top: var(--rule) solid var(--line); padding-block: var(--space-3xl) var(--space-2xl); }
 .mast {

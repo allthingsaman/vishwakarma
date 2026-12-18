@@ -8,12 +8,15 @@
   gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
   gsap.defaults({ duration: 0.42, ease: "expo.out" });
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // Every held section snaps step by step (DesignKaro's measured settings: labelsDirectional, no inertia).
+  const snap = { snapTo: "labelsDirectional", inertia: false, duration: { min: 0.2, max: 0.5 }, ease: "power1.inOut" };
 
   let intro = root.classList.contains("motion-wait");   // false when the 2 s hold already showed the opening
 
   const mm = gsap.matchMedia();
   mm.add({ motion: "(prefers-reduced-motion: no-preference)", wide: "(min-width: 40rem)" }, (ctx) => {
-    const { motion } = ctx.conditions;
+    const { motion, wide } = ctx.conditions;
+    const undo = [];
     if (!motion) { release(); return; }
     root.classList.add("motion");
 
@@ -50,7 +53,63 @@
       } else release();
     } else release();
 
-    return () => root.classList.remove("motion");
+    // ---------- The journey: one stage, the five steps take turns as you scroll (wide screens only) ----------
+    // DesignKaro's "one-at-a-time viewer": a screen of scroll per step, an "end" label so the stage lets go.
+    const journey = document.querySelector(".journey");
+    if (journey && wide) {
+      const steps = gsap.utils.toArray(".journey__step", journey);
+      const stops = gsap.utils.toArray(".journey__route li:not(.journey__line)", journey);
+      const fill = journey.querySelector(".journey__fill");
+      const player = (k) => steps[k] && steps[k].querySelector(".player");
+      journey.classList.add("is-sequenced");
+      gsap.set(steps.slice(1), { opacity: 0 });                 // opacity only: every step stays readable to a screen reader
+      gsap.set(fill, { scaleX: 0 });
+      let current = -1;
+      const show = (k) => {
+        if (k === current) return;
+        player(current)?.dispatchEvent(new Event("vk:hide"));
+        current = k;
+        steps.forEach((s, i) => s.classList.toggle("is-current", i === k));
+        stops.forEach((s, i) => s.classList.toggle("is-reached", i <= k));
+        if (tl.scrollTrigger?.isActive) player(k)?.dispatchEvent(new Event("vk:show"));
+      };
+      const tl = gsap.timeline({
+        defaults: { ease: "none", immediateRender: false },
+        onUpdate: () => show(Math.min(steps.length - 1, Math.round(tl.time()))),
+        scrollTrigger: {
+          trigger: journey, start: "top top", end: () => "+=" + innerHeight * steps.length,
+          pin: true, scrub: 0.5, snap, refreshPriority: 1, invalidateOnRefresh: true,
+          onToggle: (self) => player(current)?.dispatchEvent(new Event(self.isActive ? "vk:show" : "vk:hide")),
+        },
+      });
+      tl.addLabel("s0", 0);
+      tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: steps.length - 1 }, 0);
+      for (let i = 1; i < steps.length; i++) {
+        tl.fromTo(steps[i - 1], { opacity: 1, y: 0 }, { opacity: 0, y: -12, duration: 0.45 }, i - 1)
+          .fromTo(steps[i], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, i - 0.45)
+          .addLabel("s" + i, i);
+      }
+      tl.to({}, { duration: 0.5 }).addLabel("end");
+      show(0);
+
+      // Keyboard: a button in a step that is not on stage brings its step onto the stage.
+      const onFocus = (e) => {
+        const k = steps.indexOf(e.target.closest(".journey__step"));
+        const st = tl.scrollTrigger;
+        if (k < 0 || k === current || !st) return;
+        window.scrollTo({ top: st.start + (st.end - st.start) * (tl.labels["s" + k] / tl.duration()), behavior: "instant" });
+      };
+      journey.addEventListener("focusin", onFocus);
+      undo.push(() => {
+        journey.removeEventListener("focusin", onFocus);
+        player(current)?.dispatchEvent(new Event("vk:hide"));
+        journey.classList.remove("is-sequenced");
+        steps.forEach((s) => s.classList.remove("is-current"));
+        stops.forEach((s) => s.classList.remove("is-reached"));
+      });
+    }
+
+    return () => { root.classList.remove("motion"); undo.forEach((f) => f()); };
   });
 
   if (!root.classList.contains("motion")) release();      // reduced motion: nothing to wait for

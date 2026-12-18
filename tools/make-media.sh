@@ -64,6 +64,12 @@ for s in storyboard.png critic.png how-it-works.png library.png resolve-broll.jp
 for s in studio caption-looks captions-clear landscape; do still "$VK/ClipKaro/docs/media/$s.png" "clipkaro-$s" 1400; done
 for s in redesign-before redesign-after flask-before flask-after writer devtool; do
   still "$VK/DesignKaro/docs/images/$s.webp" "designkaro-$s" 1400; done
+# Vidur's day in Telegram has three panels: the 7 AM advice starts the journey, the 9 AM report ends it.
+crop() { # crop <source> <name> <x> <width>   (the whole height)
+  ff -i "$1" -vf "crop=$4:ih:$3:0,format=bgra" -c:v libwebp -quality 88 "media/stills/$2.webp"
+}
+crop "$VK/Vidur/docs/images/chat-day.jpg" vidur-7am 0 500
+crop "$VK/Vidur/docs/images/chat-day.jpg" vidur-9am 1000 500
 
 echo "mascots"
 CL=https://res.cloudinary.com/amanupadhyay1211/image/upload/f_png,w_640
