@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# Makes every video, poster and picture in media/ from the Vishwakarma projects on this laptop.
+#   media/video/*.mp4   H.264, no sound, +faststart (plays while it loads); a .webp poster of its first frame beside it
+#   media/stills/*.webp  screenshots and cards from the projects' READMEs
+#   media/mascots/*.webp the family's mascots (the stickers from Cloudinary, the rest from the repos)
+# Real output only: the projects' own README pictures, clips that already went live on the owner's channels,
+# and Tulika's Phase 0 film. One ffmpeg job at a time (the laptop has 14 GB); it stops when under 1.2 GB is free.
+# Needs: ffmpeg 7, curl. Run from anywhere: tools/make-media.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+VK="$(cd .. && pwd)"                      # ~/Desktop/Vishwakarma, where the projects live
+mkdir -p media/video media/stills media/mascots
+
+room() {                                  # wait for memory, never start a job under 1.2 GB free
+  local free; free=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+  if (( free < 1200 )); then echo "only ${free} MB of memory free: stopping" >&2; exit 1; fi
+}
+ff() { room; ffmpeg -loglevel error -nostdin -y "$@"; }
+
+# A GIF from a README → MP4 + poster. Keeps its size (800 px wide) and its frame rate.
+gif() {   # gif <source.gif> <name>
+  ff -i "$1" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart \
+     -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos" "media/video/$2.mp4"
+  ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$2.webp"
+}
+
+# A posted clip → a short 540×960 piece (ClipKaro opens every clip on its hook, so most start at 0).
+clip() {  # clip <source.mp4> <name> <start second> <seconds>
+  ff -ss "$3" -t "$4" -i "$1" -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart \
+     -vf "scale=540:960:flags=lanczos,fps=30" "media/video/$2.mp4"
+  ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$2.webp"
+}
+
+# A picture → WebP, at most <width> px wide (pictures are shown at about half that on a big screen).
+still() { # still <source> <name> <max width>
+  ff -i "$1" -vf "scale='min($3,iw)':-2:flags=lanczos,format=bgra" -c:v libwebp -quality 84 "media/stills/$2.webp"
+}
+
+echo "videos from the READMEs"
+for g in hook-first two-people deep-clip live-clipping gameplay gameplay-friends compilation; do
+  gif "$VK/ClipKaro/docs/media/$g.gif" "clipkaro-$g"; done
+for g in hero clean-cut broll cold-open graphics words-behind blur gestures photo-pile; do
+  gif "$VK/EditKaro/docs/media/$g.gif" "editkaro-$g"; done
+gif "$VK/Vidur/docs/images/hero.gif" "vidur-posts"
+for g in conference route focus; do gif "$VK/DesignKaro/docs/images/$g.gif" "designkaro-$g"; done
+
+echo "clips that went live on YouTube (the owner's own channel)"
+OUT="$VK/ClipKaro/output"
+clip "$OUT/ye-kya-bawasir-bana-diye-ho-be-aadipurus-cpJK4-2n5Ew/edited/02-ramayan-mahabharat-pe-film-banni-hi-nahi.mp4" clip-review 0 7
+clip "$OUT/what-is-that-spine-creature-in-attack-on-CZy8HW0yeF4/edited/01-aot-spine-creature-is-real.mp4" clip-broll 7 7   # the b-roll picture and its label
+clip "$OUT/afterlife-kya-hai-afterlife-explained-by-FTc9jkoDXoc/edited/01-marne-ke-baad-sab-alag-jagah-kyun-jaate.mp4" clip-explainer 0 7
+
+echo "Tulika AI's Phase 0 film (made by code alone)"
+ff -i "$VK/TulikaAI/phase0/results/engine-hyperframes.mp4" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+   -movflags +faststart -vf "scale=1280:720:flags=lanczos" media/video/tulika-map-film.mp4
+ff -ss 20 -i media/video/tulika-map-film.mp4 -frames:v 1 -c:v libwebp -quality 82 media/video/tulika-map-film.webp
+
+echo "stills from the READMEs"
+for s in chat-day.jpg chat-tap.jpg card-instagram.jpg card-linkedin.png post-framed.jpg post-split.jpg how-it-works.png; do
+  still "$VK/Vidur/docs/images/$s" "vidur-${s%.*}" 1200; done
+for s in storyboard.png critic.png how-it-works.png library.png resolve-broll.jpg resolve-face.jpg; do
+  still "$VK/EditKaro/docs/media/$s" "editkaro-${s%.*}" 1400; done
+for s in studio caption-looks captions-clear landscape; do still "$VK/ClipKaro/docs/media/$s.png" "clipkaro-$s" 1400; done
+for s in redesign-before redesign-after flask-before flask-after writer devtool; do
+  still "$VK/DesignKaro/docs/images/$s.webp" "designkaro-$s" 1400; done
+
+echo "mascots"
+CL=https://res.cloudinary.com/amanupadhyay1211/image/upload/f_png,w_640
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+curl -fsS -o "$tmp/clipkaro.png"   "$CL/v1793979523/Cheerful_Bluebird_Filmstrip_Sticker_ugg1n5.png"
+curl -fsS -o "$tmp/postkaro.png"   "$CL/v1794369701/png_style_sticker_illustration_no_background_tr_ihlxsr.png"
+curl -fsS -o "$tmp/designkaro.png" "$CL/v1795801456/Creative_Blue_Bird_Designer_Sticker_1_lczjjq.png"
+cp "$VK/EditKaro/docs/media/mascot.png" "$tmp/editkaro.png"
+cp "$VK/Vidur/docs/images/vidur.png" "$tmp/vidur.png"
+for m in clipkaro postkaro designkaro editkaro vidur; do
+  ff -i "$tmp/$m.png" -vf "scale='min(480,iw)':-2:flags=lanczos,format=bgra" -c:v libwebp -quality 86 "media/mascots/$m.webp"
+done
+
+echo; du -sh media; ls -l media/video/*.mp4 | awk '{printf "%7.0f KB  %s\n", $5/1024, $9}'
