@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">Vishwakarma: a hamsa drawn with a compass</title>
+  <g stroke="#7f93c9" stroke-width="1.5" opacity="0.5">
+    <circle cx="200" cy="200" r="172"/>
+    <path d="M28 200 H372 M200 28 V372"/>
+    <circle cx="242" cy="238" r="44" stroke-dasharray="3 7"/>
+  </g>
+  <g transform="translate(-24 2)">
+    <g stroke="#eef2fb" stroke-width="6.5">
+      <path d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+      <circle cx="150" cy="106" r="13"/>
+      <path d="M124 244 A136 136 0 0 0 314 236"/>
+      <path d="M314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 243 219 A16 16 0 0 0 259 235 A10 10 0 0 0 269 225"/>
+      <path d="M314 236 C330 232 342 222 350 204"/>
+    </g>
+    <path d="M138 103 L102 112 L139 110 Z" fill="#f8d200" stroke="#f8d200" stroke-width="3"/>
+    <circle cx="153" cy="103" r="2.6" fill="#eef2fb"/>
+  </g>
+  <path d="M92 300 H308" stroke="#eef2fb" stroke-width="6.5"/>
+</svg>
