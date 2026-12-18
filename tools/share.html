@@ -1,6 +1,9 @@
 <!doctype html>
-<!-- The share picture (media/share.png, 1200 x 630), drawn by tools/make-share.sh with headless Chrome. -->
-<html lang="en"><head><meta charset="utf-8">
+<!-- The share picture (media/share.png, 1200 x 630), drawn by tools/make-share.sh with headless Chrome.
+     dk-allow-file F17: a share card is display text set tight, not running text
+     dk-allow-file I1: a picture drawn once on this laptop, never loaded by a visitor -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200">
+<title>Share picture: Vishwakarma</title>
 <link rel="stylesheet" href="../css/tokens.css">
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-body); }
@@ -14,7 +17,7 @@
   .row { display: flex; gap: 14px; margin-top: 34px; }
   .row img { width: 64px; height: 64px; object-fit: contain; }
 </style></head>
-<body><div class="sheet">
+<body><main id="main" class="sheet">
   <svg viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <g class="g"><circle cx="200" cy="200" r="172"/><path d="M28 200 H372"/><path d="M200 28 V372"/><circle class="d" cx="242" cy="238" r="44"/></g>
     <g transform="translate(-24 2)"><g class="i">
@@ -34,4 +37,4 @@
       <img src="../media/mascots/postkaro.webp" alt=""><img src="../media/mascots/designkaro.webp" alt="">
     </div>
   </div>
-</div></body></html>
+</main></body></html>

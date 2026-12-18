@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact: write to the maker of Vishwakarma</title>
+  <meta name="description" content="Write to the maker of Vishwakarma about using ClipKaro, EditKaro, PostKaro, Vidur or DesignKaro, helping build Tulika AI, or working together.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/contact.html">
+  <meta property="og:title" content="Contact: write to the maker of Vishwakarma">
+  <meta property="og:description" content="About using one of the tools, helping build Tulika AI, or working together.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator's channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+          <div class="page__head contact__head">
+            <h1 id="contact-title">Write to the maker</h1>
+            <p>About using one of the tools, helping build Tulika AI, working together, or anything else.
+              The message goes straight to his inbox, and the reply comes to the e-mail address you give.</p>
+          </div>
+
+          <!-- Sends through Web3Forms (free plan). Until the owner's access key is in, the form is a slot:
+               the script checks the fields, then says plainly to use the e-mail beside it. -->
+          <form class="contact__form validate" action="https://api.web3forms.com/submit" method="post"
+                data-slot="Web3Forms access key: the form sends nothing until it is in" data-key-missing="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" value="A message from the Vishwakarma site">
+            <input type="hidden" name="from_name" value="Vishwakarma site">
+            <input type="hidden" name="redirect" value="https://allthingsaman.github.io/vishwakarma/thanks.html">
+            <div class="trap" aria-hidden="true"><label>Leave this box empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="field-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120"
+                     aria-describedby="f-name-msg" data-error="Write your name, so the reply can greet you.">
+              <p class="field__msg" id="f-name-msg">Your first name is enough.</p>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Your e-mail address</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"
+                     spellcheck="false" autocapitalize="off"
+                     aria-describedby="f-email-msg" data-error="Write an e-mail address like name@example.com.">
+              <p class="field__msg" id="f-email-msg">The reply comes here.</p>
+            </div>
+            </div>
+
+            <fieldset class="field topics">
+              <legend>What is it about?</legend>
+              <div class="topics__list">
+              <label class="topic"><input type="radio" name="topic" value="Using one of the tools" data-topic="use" checked> Using one of the tools</label>
+              <label class="topic"><input type="radio" name="topic" value="Helping build Tulika AI" data-topic="tulika"> Helping build Tulika AI</label>
+              <label class="topic"><input type="radio" name="topic" value="Working together" data-topic="work"> Working together</label>
+              <label class="topic"><input type="radio" name="topic" value="Something else" data-topic="other"> Something else</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="f-message">Your message</label>
+              <textarea id="f-message" name="message" rows="5" required minlength="10" maxlength="5000"
+                        aria-describedby="f-message-msg" data-error="Write a little more: at least a sentence."></textarea>
+              <p class="field__msg" id="f-message-msg">English, Hindi or Hinglish, all fine.</p>
+            </div>
+
+            <div class="contact__send">
+              <button class="btn" type="submit">Send the message</button>
+              <p class="contact__status" role="status"></p>
+            </div>
+          </form>
+
+          <aside class="contact__aside" aria-labelledby="other-ways">
+            <h2 id="other-ways" class="contact__aside-title">Other ways to reach him</h2>
+            <ul class="ways" role="list">
+              <li><span class="ways__what">E-mail</span> <a href="mailto:amanupadhyay1211@gmail.com">amanupadhyay1211@gmail.com</a></li>
+              <li><span class="ways__what">GitHub</span> <a href="https://github.com/allthingsaman">allthingsaman</a></li>
+              <li><span class="ways__what">LinkedIn</span> <span data-slot="his LinkedIn address" title="To add: LinkedIn address">LinkedIn</span></li>
+            </ul>
+            <p class="contact__aside-note">Every task and plan for the six tools is open on GitHub, in
+              <a href="https://github.com/allthingsaman/Vishwakarma-HQ">Vishwakarma HQ</a>, if you would like to read
+              before you write.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="https://github.com/allthingsaman/ClipKaro">ClipKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/EditKaro">EditKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/PostKaro">PostKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/Advisor-Vidur">Vidur</a></li>
+            <li><a href="https://github.com/allthingsaman/DesignKaro">DesignKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/TulikaAI">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="https://github.com/allthingsaman/DesignKaro">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

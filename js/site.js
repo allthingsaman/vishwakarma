@@ -1,5 +1,6 @@
 // Vishwakarma: what must work for every visitor, with or without the motion library.
-// The phone menu, the reel of clips, and the players for the READMEs' videos.
+// The phone menu, the reel of clips, the players for the READMEs' videos, the tabs, the contact form
+// and the live version numbers.
 // A video starts by itself only when motion is allowed; every one has a button to pause and play it.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -142,6 +143,84 @@
       if (i < 0) return;
       const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (j !== undefined) { e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  // ---------- The contact form (DesignKaro's validation pattern, then Web3Forms by fetch) ----------
+  // Without script the browser checks the fields and the form posts to Web3Forms, which sends the visitor to
+  // thanks.html. With script: checks when a field is left, then on each key; the answer shows in the page;
+  // the typed text stays when anything fails. Until the owner's key is in, it says plainly to use the e-mail.
+  document.querySelectorAll("form.validate").forEach((form) => {
+    form.noValidate = true;
+    const check = (f) => {
+      const msg = document.getElementById(f.getAttribute("aria-describedby"));
+      msg.dataset.hint ??= msg.textContent;
+      const bad = !f.checkValidity();
+      f.setAttribute("aria-invalid", String(bad));
+      msg.textContent = bad ? (f.dataset.error || f.validationMessage) : msg.dataset.hint;
+      msg.classList.toggle("is-error", bad);
+      return !bad;
+    };
+    form.addEventListener("focusout", (e) => {
+      const f = e.target;
+      if (f.willValidate && f.value && f.hasAttribute("aria-describedby")) { f.dataset.touched = ""; check(f); }
+    });
+    form.addEventListener("input", (e) => { if ("touched" in e.target.dataset) check(e.target); });
+
+    // ?topic=tulika (from "Help build it") picks that topic
+    const wanted = new URLSearchParams(location.search).get("topic");
+    const pick = wanted && form.querySelector(`[data-topic="${CSS.escape(wanted)}"]`);
+    if (pick) pick.checked = true;
+
+    const status = form.querySelector('[role="status"]');
+    const button = form.querySelector('[type="submit"]');
+    const mail = document.querySelector('a[href^="mailto:"]');
+    const say = (text, isError, withMail) => {
+      status.textContent = text;
+      status.classList.toggle("is-error", !!isError);
+      if (withMail && mail) {
+        const a = mail.cloneNode(true);
+        status.append(" ", a, ".");
+      }
+    };
+
+    form.addEventListener("submit", async (e) => {
+      const fields = [...form.elements].filter((f) => f.willValidate && f.hasAttribute("aria-describedby"));
+      fields.forEach((f) => { f.dataset.touched = ""; });      // from now on each one follows the typing
+      const bad = fields.filter((f) => !check(f));
+      if (bad.length) { e.preventDefault(); bad[0].focus(); return; }
+      if (!("fetch" in window)) return;                          // the plain post, then thanks.html
+      e.preventDefault();
+      const key = form.elements.access_key?.value;
+      if (!key || key === form.dataset.keyMissing) {
+        say("Messages from this form are not connected yet, so it has not been sent. Your text is still here: copy it, and send it by e-mail to", true, true);
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      delete data.redirect;                                      // only for the plain post
+      data.subject = `Vishwakarma site: ${data.topic || "a message"}`;
+      button.disabled = true;
+      const was = button.textContent;
+      button.textContent = "Sending…";
+      say("Sending your message…");
+      try {
+        const r = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const answer = await r.json().catch(() => ({}));
+        if (!r.ok || !answer.success) throw new Error(answer.message || answer.body?.message || `error ${r.status}`);
+        form.reset();
+        if (pick) pick.checked = true;
+        form.querySelectorAll("[aria-invalid]").forEach((f) => { f.removeAttribute("aria-invalid"); delete f.dataset.touched; });
+        say(`Thank you, it's sent. The reply will come to ${data.email}.`);
+      } catch (err) {
+        say(`It did not go through (${err.message}). Your text is still here: try again in a minute, or send it by e-mail to`, true, true);
+      } finally {
+        button.disabled = false;
+        button.textContent = was;
+      }
     });
   });
 

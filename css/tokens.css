@@ -31,6 +31,8 @@
   --focus: var(--accent);
   /* this look's extra colours: each has one job (see the look's card) */
   --blue: oklch(58% 0.19 256);           /* the bluebirds' royal blue (#0074ec): lines and shapes only, never text */
+  --error: oklch(78% 0.13 28);          /* a soft red for form errors, always with the word "Error" too */
+  --icon-square: oklch(24.69% 0.0592 266.9); /* favicon.svg's square (#141f3d), for the PNG icons */
   --chalk-faint: oklch(96% 0.012 245 / 0.14); /* the blueprint grid, only inside drawings */
 
   --font-display: 'Anek', 'Arial Narrow', system-ui, sans-serif;

@@ -1,5 +1,8 @@
 /* Vishwakarma: the site's own styles, on top of tokens.css and base.css. Tokens only: no colour lives here. */
 
+/* A hidden thing stays hidden, whatever display its class gives it (the tab panels, the script-only buttons) */
+[hidden] { display: none !important; }
+
 /* ---------- Header (Edge: the mark and name left, the links right) ---------- */
 .site-header { border-bottom: var(--rule) solid var(--line); }
 .site-header__row {
@@ -26,6 +29,7 @@
   color: var(--text-2); text-decoration: none; font-size: var(--step-0);
 }
 .site-nav a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); }
+.site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); }
 .menu-button {
   min-height: 2.75rem; padding: var(--space-xs) var(--space-m);
   background: transparent; border: var(--rule) solid var(--line-2); border-radius: var(--radius-1);
@@ -216,10 +220,11 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
   display: flex; align-items: center; gap: var(--space-s); min-height: 3.5rem;
   border-bottom: var(--rule) solid var(--line);
 }
-.week__chore { flex: 1 1 auto; display: flex; align-items: center; color: var(--text-2); font-size: var(--step-1); }
+.week__chore { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; color: var(--text-2); font-size: var(--step-1); }
+@media (max-width: 39.99rem) { .week__chore { font-size: var(--step-0); } }
 .week__chore::after { content: ""; flex: 1 1 1rem; margin-inline: var(--space-s); border-bottom: var(--rule) dashed var(--line-2); }
 .week__tool {
-  display: inline-flex; align-items: center; gap: var(--space-xs);
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-xs);
   font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--stretch-display);
   font-size: var(--step-1);
 }
@@ -227,6 +232,7 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 
 /* The family: six cards; the whole card opens the tool */
 .family__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+@media (min-width: 60rem) { .family__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six cards: three and three */
 .card {
   position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--space-s);
   padding: var(--space-l); background: var(--bg-2);
@@ -271,12 +277,22 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
   font-family: var(--font-mono); font-size: var(--step-0); line-height: 1.6;
   white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2);
 }
+@media (max-width: 39.99rem) { .cc__term { padding: var(--space-m); font-size: var(--step--1); } }
 .cc__you { color: var(--accent); }
 .cc__get :is(img, video) { width: 100%; height: auto; border-radius: var(--radius-2); outline: var(--rule) solid var(--line); background: var(--bg-2); }
 .cc__get > figcaption { margin-top: var(--space-xs); }
 
 /* The lines that don't move: seven promises, numbered large */
-.lines__list { display: grid; gap: var(--space-xl) var(--space-2xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.lines__list { display: grid; gap: var(--space-xl) var(--space-2xl); grid-template-columns: minmax(0, 1fr); }
+/* Seven lines, no lone one at the end: the first runs wide on two columns; on three, the last runs wide too */
+@media (min-width: 40rem) {
+  .lines__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lines__list > li:first-child { grid-column: span 2; }
+}
+@media (min-width: 64rem) {
+  .lines__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lines__list > li:last-child { grid-column: span 2; }
+}
 .lines__list li {
   display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-m); row-gap: var(--space-xs);
   align-content: start; padding-top: var(--space-l); border-top: var(--rule) solid var(--line-2);
@@ -329,3 +345,72 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 }
 .site-footer ul a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; color: var(--text); text-decoration-color: var(--line-2); }
 .site-footer__note { color: var(--text-2); }
+
+/* ---------- The small pages: Contact, Thanks, 404 ---------- */
+.page { padding-block: var(--space-2xl) var(--space-4xl); }
+.page__head:last-child { margin-bottom: 0; }
+.page__head { display: grid; gap: var(--space-m); margin-bottom: var(--space-2xl); max-width: 46rem; }
+.page__head p { font-size: var(--step-1); color: var(--text-2); }
+.page__links { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-s); }
+
+/* Contact: the form left, the other ways right, like a drawing's title block */
+.contact__grid { display: grid; gap: var(--space-2xl) var(--space-4xl); }
+.contact__head { margin-bottom: 0; }
+@media (min-width: 60rem) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+    grid-template-areas: "head form" "aside form"; align-items: start;
+  }
+  .contact__head { grid-area: head; }
+  .contact__form { grid-area: form; }
+  .contact__aside { grid-area: aside; }
+}
+.contact__form { display: grid; gap: var(--space-m); max-width: 44rem; }
+.field { display: grid; gap: var(--space-xs); align-content: start; }
+.field-row { display: grid; gap: var(--space-l); }
+@media (min-width: 40rem) { .field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.field > label, .topics legend { font-weight: var(--weight-strong); }
+.field input, .field textarea {
+  width: 100%; min-height: 2.75rem; padding: var(--space-s) var(--space-m);
+  background: var(--bg-2); border: var(--rule) solid var(--line-2); border-radius: var(--radius-2);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.field textarea { resize: vertical; min-height: 8.5rem; }
+.field input:hover, .field textarea:hover { border-color: var(--text-3); }
+.field [aria-invalid="true"] { border-color: var(--error); }
+.field__msg { min-block-size: 1lh; font-size: var(--step--1); color: var(--text-2); }
+.field__msg.is-error { color: var(--error); }
+.field__msg.is-error::before { content: "Error: "; font-weight: var(--weight-strong); }
+.topics { margin: 0; padding: 0; border: 0; min-width: 0; }
+.topics__list { display: grid; column-gap: var(--space-l); border-top: var(--rule) solid var(--line); }
+@media (min-width: 40rem) { .topics__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.topics legend { padding: 0; margin-bottom: var(--space-xs); }
+.topic {
+  display: flex; align-items: center; gap: var(--space-s); min-height: 2.75rem;
+  border-bottom: var(--rule) solid var(--line); cursor: pointer;
+}
+.topic input { width: 1.125rem; height: 1.125rem; margin: 0; flex: none; }
+.topic:has(:checked) { color: var(--accent); }
+.trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.contact__send { display: grid; gap: var(--space-s); justify-items: start; }
+.contact__status:empty { display: none; }
+.contact__status { padding: var(--space-s) var(--space-m); border-inline-start: 3px solid var(--accent); background: var(--bg-2); }
+.contact__status.is-error { border-color: var(--error); }
+.contact__status a { color: var(--text); }
+
+.contact__aside { display: grid; gap: var(--space-l); }
+.contact__aside-title { font-size: var(--step-2); line-height: var(--leading-tight); }
+.ways { border-top: var(--rule) solid var(--line-2); }
+.ways li {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-m); min-height: 3.5rem;
+  padding-block: var(--space-xs); border-bottom: var(--rule) solid var(--line);
+}
+.ways__what { min-width: 5.5rem; color: var(--text-3); font-size: var(--step--1); }
+.ways a { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+.contact__aside-note { color: var(--text-2); }
+
+/* 404: the swan has swum off the edge of its own drawing */
+.lost { display: grid; gap: var(--space-2xl); align-items: center; }
+@media (min-width: 48rem) { .lost { grid-template-columns: auto minmax(0, 1fr); } }
+.mark--lost { width: clamp(13rem, 8rem + 16vw, 24rem); }
+.lost .page__head { margin-bottom: 0; }

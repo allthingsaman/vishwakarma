@@ -1,9 +1,13 @@
 <!doctype html>
-<!-- The PNG icons, drawn by tools/make-share.sh from favicon.svg on a full navy square (iOS fills transparency black).
+<!-- The PNG icons, drawn by tools/make-share.sh from favicon.svg on a full square (iOS fills transparency black).
      With #pad the mark gets room around it, so iOS's rounded corners do not cut the beak. -->
-<html><head><meta charset="utf-8"><style>
-  html, body { margin: 0; width: 256px; height: 256px; background: #141f3d; overflow: hidden; }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icon drawing: Vishwakarma</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  html, body { margin: 0; width: 256px; height: 256px; background: var(--icon-square); overflow: hidden; }
   img { display: block; width: 256px; height: 256px; }
   .pad img { width: 200px; height: 200px; margin: 28px; }
 </style></head>
-<body><img src="../favicon.svg" alt=""><script>if (location.hash === "#pad") document.body.className = "pad";</script></body></html>
+<body><main id="main"><img src="../favicon.svg" alt="The Vishwakarma swan"></main>
+<script>if (location.hash === "#pad") document.body.className = "pad";</script></body></html>

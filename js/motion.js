@@ -120,7 +120,7 @@
       onEnter: (batch) => {
         gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, overwrite: true, ease: "expo.out" });
         const mascots = batch.map((c) => c.querySelector(".card__mascot")).filter(Boolean);
-        if (mascots.length) gsap.fromTo(mascots, { scale: 0.96 }, { scale: 1, duration: 0.6, stagger: 0.06, delay: 0.1, ease: "back.out(3)" });
+        if (mascots.length) gsap.fromTo(mascots, { scale: 0.96 }, { scale: 1, duration: 0.6, stagger: 0.06, delay: 0.1, ease: "expo.out" });
       },
     });
 
