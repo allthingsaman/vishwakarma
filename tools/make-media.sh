@@ -18,10 +18,15 @@ room() {                                  # wait for memory, never start a job u
 ff() { room; ffmpeg -loglevel error -nostdin -y "$@"; }
 
 # A GIF from a README → MP4 + poster. Keeps its size (800 px wide) and its frame rate.
-gif() {   # gif <source.gif> <name>
+# The poster is the first frame, or the frame at <poster second> when one is given: for EditKaro's before-and-after
+# GIFs, the moment the edit side shows its effect best (the B-roll, the graphics, the photos), not his plain face.
+gif() {   # gif <source.gif> <name> [poster second]
   ff -i "$1" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart \
      -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos" "media/video/$2.mp4"
-  ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$2.webp"
+  poster "$2" "${3:-0}"
+}
+poster() { # poster <name> <second>
+  ff -ss "$2" -i "media/video/$1.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$1.webp"
 }
 
 # A posted clip → a short 720×1280 piece in high quality. Each one starts on a b-roll picture, never on the owner's
@@ -40,8 +45,8 @@ still() { # still <source> <name> <max width>
 echo "videos from the READMEs"
 for g in hook-first two-people deep-clip live-clipping gameplay gameplay-friends compilation; do
   gif "$VK/ClipKaro/docs/media/$g.gif" "clipkaro-$g"; done
-for g in hero clean-cut broll cold-open graphics words-behind blur gestures photo-pile; do
-  gif "$VK/EditKaro/docs/media/$g.gif" "editkaro-$g"; done
+for g in hero:0.95 clean-cut:3.47 broll:6.70 cold-open:6.19 graphics:5.07 words-behind:2.23 blur:0 gestures:1.91 photo-pile:5.18; do
+  gif "$VK/EditKaro/docs/media/${g%%:*}.gif" "editkaro-${g%%:*}" "${g##*:}"; done
 gif "$VK/Vidur/docs/images/hero.gif" "vidur-posts"
 for g in conference route focus; do gif "$VK/DesignKaro/docs/images/$g.gif" "designkaro-$g"; done
 
@@ -72,8 +77,15 @@ for s in redesign-before redesign-after flask-before flask-after writer devtool;
 crop() { # crop <source> <name> <x> <width>   (the whole height)
   ff -i "$1" -vf "crop=$4:ih:$3:0,format=bgra" -c:v libwebp -quality 88 "media/stills/$2.webp"
 }
-crop "$VK/Vidur/docs/images/chat-day.jpg" vidur-7am 0 500
-crop "$VK/Vidur/docs/images/chat-day.jpg" vidur-9am 1000 500
+# The 7 AM and 9 AM reports, with the channel numbers blurred: the site shows no channel numbers (the brief)
+cropblur() { # cropblur <source> <name> <x> <width> <blur x> <blur y> <blur w> <blur h>
+  ff -i "$1" -filter_complex "[0]crop=$4:ih:$3:0,split[a][b];[b]crop=$7:$8:$5:$6,boxblur=9:3[c];[a][c]overlay=$5:$6,format=bgra" \
+     -c:v libwebp -quality 88 "media/stills/$2.webp"
+}
+cropblur "$VK/Vidur/docs/images/chat-day.jpg" vidur-7am 0 500 24 166 330 476
+cropblur "$VK/Vidur/docs/images/chat-day.jpg" vidur-9am 1000 500 14 110 300 532
+# The LinkedIn post and its one tap: the first two of three panels (the third quotes a film caption with actors' names)
+crop "$VK/Vidur/docs/images/chat-tap.jpg" vidur-linkedin-tap 0 1000
 
 echo "mascots"
 CL=https://res.cloudinary.com/amanupadhyay1211/image/upload/f_png,w_640

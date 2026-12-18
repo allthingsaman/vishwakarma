@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EditKaro: a raw recording in, a finished edit out</title>
+  <meta name="description" content="EditKaro edits a creator&#x27;s raw recording: it cuts the retakes, finds the B-roll, adds words, graphics, effects and sounds, and hands the edit over in DaVinci Resolve. For Hindi, Hinglish and English.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/editkaro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/editkaro.html">
+  <meta property="og:title" content="EditKaro: a raw recording in, a finished edit out">
+  <meta property="og:description" content="EditKaro edits a creator&#x27;s raw recording: it cuts the retakes, finds the B-roll, adds words, graphics, effects and sounds, and hands the edit over in DaVinci Resolve. For Hindi, Hinglish and English.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator&#x27;s channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero" aria-labelledby="tool-title">
+      <div class="container tool-hero__grid">
+        <div class="tool-hero__text">
+          <img class="tool__mascot" src="media/mascots/editkaro.webp" width="480" height="480" alt="EditKaro&#x27;s mascot: a cheerful film reel with a clapperboard and a pencil" fetchpriority="high">
+          <h1 id="tool-title" class="tool-hero__name" translate="no">EditKaro</h1>
+          <p class="tool-hero__line">A raw recording in, a finished edit out.</p>
+          <p class="tool-hero__more">Record one long take, mistakes and all. EditKaro cuts the retakes, finds the B-roll, adds the words, graphics, effects and sounds, and hands the edit over in DaVinci Resolve, where you check it and export it. Made for creators who talk to the camera, in Hindi, Hinglish or English.</p>
+          <p class="tool-hero__meta"><span data-version="EditKaro">v2.1.1</span>, <span data-releases="EditKaro">5</span> releases on GitHub, MIT licence</p>
+          <!-- dk-allow S3: each tool page names its own tool on the button; #get is that page's own section -->
+          <p class="tool-hero__actions"><a class="btn" href="#get">Get EditKaro</a> <a class="hero__more" href="https://github.com/allthingsaman/EditKaro">Open it on GitHub</a></p>
+        </div>
+        <figure class="tool-hero__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-hero.webp" aria-label="Before and after, six moments one after another: a raw recording on the left, the finished video on the right, at the same moments">
+                <source src="media/video/editkaro-hero.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Real output, not mock-ups: a raw recording on the left, the finished video on the right. From EditKaro's README.</span></figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <section id="get" class="section get" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="section-head">
+          <h2 id="get-title">Get EditKaro</h2>
+          <p>In Claude Code, opened in the folder where EditKaro should go, type:</p>
+        </div>
+        <div class="get__body">
+<div class="cmd">
+              <pre class="cc__term"><code>install https://<wbr>github.com/<wbr>allthingsaman/<wbr>EditKaro</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="install https://github.com/allthingsaman/EditKaro" hidden>Copy</button>
+            </div>
+          <p class="get__say">Then open Claude Code inside the EditKaro folder, and give it your recording:</p>
+<div class="cmd">
+              <pre class="cc__term"><code>edit the whole video: &quot;&lt;path to your video&gt;&quot;</code></pre>
+            </div>
+          <p class="get__say">Only the mistakes out, nothing added? Say <code>edit this video: &lt;path&gt;</code> and choose the clean cut.</p>
+
+          <h3>What it needs</h3>
+          <ul class="needs" role="list">
+              <li>Claude Code.</li>
+              <li>Python 3.10 to 3.13, ffmpeg and Git.</li>
+              <li>DaVinci Resolve, the free version, to check and export the edit.</li>
+              <li>Windows, Mac or Linux. With an NVIDIA graphics card it writes Hinglish down with a better model.</li>
+          </ul>
+          <p class="get__more">Installing by hand: the steps are in <a href="https://github.com/allthingsaman/EditKaro#readme">EditKaro's README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section " aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="work-title">See it work</h2>
+          <p>Every video and picture here is from EditKaro's README: real edits, not mock-ups.</p>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>The clean cut: the last take stays</h3><p>Retakes, fumbles and false starts go; the last good take stays. A line said only once is removed only with a written reason, and when it is unsure, it keeps the line and asks.</p><p>Cuts fall between words, with a tiny fade. Say “keep #12” to bring a cut back.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="398" poster="media/video/editkaro-clean-cut.webp" aria-label="Left: the raw recording plays a line said three times. Right: the clean cut waits, dimmed with CUT, then goes on with the third take. At the bottom, the whole 11-minute recording with its 55 cuts in red">
+                <source src="media/video/editkaro-clean-cut.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>11 minutes 48 seconds recorded, 55 cuts, a finished video of 5 minutes 52 seconds.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>B-roll at the right line</h3><p>Describe a scene and you get that scene; name someone and you get their picture. It looks in your own links first, then official videos and clips from across the web.</p><p>Your face stays the main picture, about 60% of the time.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-broll.webp" aria-label="Left: the creator talking. Right: his face, then B-roll clips, each with a number badge and a title on screen only while its clip plays">
+                <source src="media/video/editkaro-broll.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>The right clip at the right line, while the words are about it.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>A cold open, then a TV beep</h3><p>The video can open on your best moment from later, then a TV beep, then your real start. Or as recorded, or on a stronger line: the plan asks you first.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-cold-open.webp" aria-label="The video opens on a lively moment from later, then TV colour bars, then his real start, then the first clip">
+                <source src="media/video/editkaro-cold-open.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>The best moment first, then the beep, then the start.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Moving graphics, in your colours</h3><p>Twelve kinds, in your colours and font, each on its own track in DaVinci Resolve: a like button that gets clicked, a number badge for each pick, name tags, title cards and more.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-graphics.webp" aria-label="A “Like karo” button pops up under his face when he asks viewers to like the video">
+                <source src="media/video/editkaro-graphics.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>A like button that gets clicked, right when he asks.</span></figcaption>
+            </figure>
+          </li>
+        </ol>
+        <h3 class="subhead" data-reveal>The finishing touches</h3>
+        <div class="media-quad">
+          <figure class="quad__item media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-words-behind.webp" aria-label="The same moment with the video&#x27;s title in big green letters behind his head; he stays in front of them">
+                <source src="media/video/editkaro-words-behind.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Words behind your head: big, in your colours, and you stay in front.</span></figcaption>
+            </figure>
+          <figure class="quad__item media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-blur.webp" aria-label="The room softly blurred, his face, hair and hands still sharp">
+                <source src="media/video/editkaro-blur.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Background blurred: a busy room goes soft, and you stay sharp.</span></figcaption>
+            </figure>
+          <figure class="quad__item media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-gestures.webp" aria-label="He makes a heart with his hands, and a heart grows out of his hands">
+                <source src="media/video/editkaro-gestures.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Effects on your hands: a heart, a thumbs up, a laugh, at that moment.</span></figcaption>
+            </figure>
+          <figure class="quad__item media-frame player">
+              <video muted playsinline preload="none" width="800" height="362" poster="media/video/editkaro-photo-pile.webp" aria-label="Photos drop one by one around him, like a pile of printed photos, while he stays in the middle">
+                <source src="media/video/editkaro-photo-pile.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>A pile of photos: everyone you name drops in around you.</span></figcaption>
+            </figure>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>You see the edit before it is made</h3><p>Before anything is searched, a storyboard shows every beat: purple cards where pictures will go, the zooms, words and effects, and every line you say, with a box to answer under each beat and one Submit.</p></div>
+            <figure class="feature__media feature__media--tall media-frame">
+              <img src="media/stills/editkaro-storyboard.webp" width="860" height="1280" alt="A storyboard page: purple cards saying what each picture will be, with the lines said and a box to answer under each; below, after the search, the same beats with the clips found" loading="lazy" decoding="async">
+              <figcaption>The storyboard before B-roll, and after.</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>A critic looks before you do</h3><p>A fresh helper scores the finished edit on six things out of 10. Claude fixes it until it scores 9.5, and what it is not sure about waits for you, beat by beat, each with a suggested fix.</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/editkaro-critic.webp" width="860" height="484" alt="The critic&#x27;s score, 9.5 out of 10, and its list “I&#x27;m not sure about these”, beat by beat, each with a suggested fix" loading="lazy" decoding="async">
+              <figcaption>The critic's report.</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Finished in DaVinci Resolve</h3><p>Your edit opens one click away. Every cut stays editable; red markers show what was removed and yellow ones what it was unsure about; each kind of material has its own track, and the export is set up.</p><p>A video file is made only when you ask: “save the video”.</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/editkaro-resolve-broll.webp" width="1400" height="754" alt="A finished edit in DaVinci Resolve 21: the timeline with the face on one track, B-roll and graphics on their own tracks, and coloured markers" loading="lazy" decoding="async">
+              <figcaption>A real edit in DaVinci Resolve 21, ready to export.</figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="how" class="section " aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="how-title">How it works</h2>
+          <p>You say yes three times. Nothing is searched before your yes to the storyboard, and nothing goes to DaVinci Resolve before your yes to the last one.</p>
+        </div>
+<figure class="how__figure media-frame media-frame">
+              <img src="media/stills/editkaro-how-it-works.webp" width="1400" height="490" alt="How it works, in three rows. 1: your recording, the clean cut, the reader that looks at you line by line, your yes to the plan. 2: your yes to the storyboard, the library first, the search, B-roll. 3: the finishing touches, the critic, your yes to the final storyboard, DaVinci Resolve" loading="lazy" decoding="async">
+            </figure>
+        <ol class="lines__list lines__list--steps" role="list">
+          <li><span class="lines__n" aria-hidden="true">1</span><h3>Your recording</h3><p>One long take, mistakes and all, or several parts in order.</p></li>
+          <li><span class="lines__n" aria-hidden="true">2</span><h3>The clean cut</h3><p>Retakes, fumbles and dead air out; the last take stays.</p></li>
+          <li><span class="lines__n" aria-hidden="true">3</span><h3>The reader, and your yes</h3><p>It looks at you line by line, your jokes, your hands, your face, and writes a short plan you read in a minute.</p></li>
+          <li><span class="lines__n" aria-hidden="true">4</span><h3>The storyboard, and your yes</h3><p>Every beat, before anything is searched.</p></li>
+          <li><span class="lines__n" aria-hidden="true">5</span><h3>B-roll</h3><p>Its own library first, then the search: your links, official videos, clips and GIFs.</p></li>
+          <li><span class="lines__n" aria-hidden="true">6</span><h3>The finishing touches, and the critic</h3><p>Zooms, words, graphics, effects, sounds and music; the critic fixes until 9.5 out of 10.</p></li>
+          <li><span class="lines__n" aria-hidden="true">7</span><h3>The last storyboard, and DaVinci Resolve</h3><p>The real clips in their places; after your yes, one click builds the edit, and you check it and export it.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="next" class="section section--side" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="next-title">What comes next</h2>
+          
+        </div>
+        <p class="next__lead">EditKaro is complete. What is left is polish, and the next real edits bring the next ideas.</p>
+        <p class="next__more">Every task and plan for EditKaro is in the open, on
+          <a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/EditKaro">its page in Vishwakarma HQ</a>.</p>
+      </div>
+    </section>
+
+    <nav class="tool-nav" aria-label="The family, one tool after another">
+      <div class="container">
+        <ul role="list">
+          <li><a href="clipkaro.html"><small>Before it</small><strong translate="no">ClipKaro</strong></a></li>
+          <li><a href="postkaro.html"><small>Next in the family</small><strong translate="no">PostKaro</strong></a></li>
+        </ul>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="clipkaro.html">ClipKaro</a></li>
+            <li><a href="editkaro.html">EditKaro</a></li>
+            <li><a href="postkaro.html">PostKaro</a></li>
+            <li><a href="vidur.html">Vidur</a></li>
+            <li><a href="designkaro.html">DesignKaro</a></li>
+            <li><a href="tulika-ai.html">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="designkaro.html">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

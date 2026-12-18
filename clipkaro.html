@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClipKaro: a long video or a live stream in, short clips out</title>
+  <meta name="description" content="ClipKaro turns a long video or a live stream into standing clips for YouTube Shorts, Instagram Reels and TikTok: framed on whoever is talking, opening on the best line, captions word by word, in Hindi, Hinglish and English.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/clipkaro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/clipkaro.html">
+  <meta property="og:title" content="ClipKaro: a long video or a live stream in, short clips out">
+  <meta property="og:description" content="ClipKaro turns a long video or a live stream into standing clips for YouTube Shorts, Instagram Reels and TikTok: framed on whoever is talking, opening on the best line, captions word by word, in Hindi, Hinglish and English.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator&#x27;s channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero" aria-labelledby="tool-title">
+      <div class="container tool-hero__grid">
+        <div class="tool-hero__text">
+          <img class="tool__mascot" src="media/mascots/clipkaro.webp" width="480" height="480" alt="ClipKaro&#x27;s mascot: a bluebird with headphones and a phone, holding a clapperboard" fetchpriority="high">
+          <h1 id="tool-title" class="tool-hero__name" translate="no">ClipKaro</h1>
+          <p class="tool-hero__line">A long video or a live stream in, short clips out.</p>
+          <p class="tool-hero__more">It finds the best moments and makes standing (9:16) videos for YouTube Shorts, Instagram Reels and TikTok: framed on whoever is talking, opening on the best line, with captions that appear word by word, in Hindi, Hinglish and English. It runs free on your own computer, and nothing is uploaded.</p>
+          <p class="tool-hero__meta"><span data-version="ClipKaro">v3.1</span>, <span data-releases="ClipKaro">21</span> releases on GitHub, MIT licence</p>
+          <!-- dk-allow S3: each tool page names its own tool on the button; #get is that page's own section -->
+          <p class="tool-hero__actions"><a class="btn" href="#get">Get ClipKaro</a> <a class="hero__more" href="https://github.com/allthingsaman/ClipKaro">Open it on GitHub</a></p>
+        </div>
+        <figure class="tool-hero__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-live-clipping.webp" aria-label="An illustration of live clipping, sped up: a live game stream; below it the recording fills up in 10-minute pieces, the piece with the moment is clipped, and the finished standing clip appears, posted to Shorts, Reels and Facebook about 20 minutes after the moment">
+                <source src="media/video/clipkaro-live-clipping.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Live clipping, as an illustration, sped up: clips posted while you stream, about 15 to 30 minutes after the moment (the posting is PostKaro's). From ClipKaro's README.</span></figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <section id="get" class="section get" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="section-head">
+          <h2 id="get-title">Get ClipKaro</h2>
+          <p>In Claude Code, opened in the folder where you want ClipKaro, type:</p>
+        </div>
+        <div class="get__body">
+<div class="cmd">
+              <pre class="cc__term"><code>install this repo: https://<wbr>github.com/<wbr>allthingsaman/<wbr>ClipKaro</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="install this repo: https://github.com/allthingsaman/ClipKaro" hidden>Copy</button>
+            </div>
+          <p class="get__say">Then open Claude Code inside the new ClipKaro folder, and give it a video:</p>
+<div class="cmd">
+              <pre class="cc__term"><code>clip this video: https://<wbr>youtu.be/<wbr>...</code></pre>
+            </div>
+          <h3>What it needs</h3>
+          <ul class="needs" role="list">
+              <li>Claude Code; a Pro plan or higher works best.</li>
+              <li>Python 3.10 to 3.14, ffmpeg and Node.js.</li>
+              <li>Any 64-bit Windows, Mac or Linux computer with 8 GB of memory.</li>
+              <li>An NVIDIA graphics card with 4 GB or more is strongly recommended: with it a video takes minutes, without it a couple of hours.</li>
+              <li>No accounts, keys or subscriptions for ClipKaro itself.</li>
+          </ul>
+          <p class="get__more">Installing by hand on Windows, Mac or Linux: the steps are in <a href="https://github.com/allthingsaman/ClipKaro#readme">ClipKaro's README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section " aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="work-title">See it work</h2>
+          <p>Every video and picture here is from ClipKaro's README: its own output, not mock-ups.</p>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>Deep clips: one story from moments far apart</h3><p>A question at minute 8 and its answer at minute 52 become one short, with a white flash at the jump. Three AI judges check that no join changes what anyone meant.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-deep-clip.webp" aria-label="Left: a podcast over an hour long, with a timeline; the playhead jumps from minute 35 to minute 63. Right: the standing short made from those two moments, with yellow word-by-word captions">
+                <source src="media/video/clipkaro-deep-clip.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Two moments 28 minutes apart, one short.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Two people, and more</h3><p>It shows whoever is talking, and both of them stacked when one laughs or the talk goes back and forth.</p><p>Since 3.0 it also handles three people in one shot, a listener's silent laugh, and people who walk around.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-two-people.webp" aria-label="Left: a wide shot of a podcast host and his guest side by side. Right: the standing clip shows the guest while he talks, then both of them stacked when the host laughs, then the guest again">
+                <source src="media/video/clipkaro-two-people.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>The guest while he talks; both of them when the host laughs.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Hook first: it opens on the best line</h3><p>The strongest line is often said near the end. The clip opens on it, then goes back and tells the story, with a white flash and a soft whoosh at every jump.</p><p>Say “no hook first” to keep the order it was said in.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-hook-first.webp" aria-label="Left: the long video, with its best line near the end. Right: the standing clip ClipKaro made, opening on that line">
+                <source src="media/video/clipkaro-hook-first.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>The clip opens on the line said near the end.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Gameplay with friends, done by itself</h3><p>Give it the link and nothing else. It watches the game as well as the words, so the banter between friends becomes clips, and the game characters' lines get no captions.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-gameplay-friends.webp" aria-label="Right: the standing clip ClipKaro made, the game on top and the webcam below, starting on the boast and showing the fall; the mumbled words after it have no captions">
+                <source src="media/video/clipkaro-gameplay-friends.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>The boast, then the fall: the game on top, the webcam below.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Compilations, from many streams</h3><p>Ask for “a compilation of every glitch from my last 4 streams”, and it becomes one clip. It reads game-over screens too, like WASTED, FAILED and BUSTED.</p></div>
+            <figure class="feature__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="480" poster="media/video/clipkaro-compilation.webp" aria-label="Right: a standing compilation clip of glitches from two streams, the webcam below">
+                <source src="media/video/clipkaro-compilation.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Glitches from two streams, in one clip.</span></figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Six caption looks, and a hook title</h3><p>Classic, unless you ask for box, karaoke, minimal, bold or comic. A hook title adds a big title at the top.</p><p>Hindi and Hinglish words are written in English letters, and checked.</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/clipkaro-caption-looks.webp" width="1400" height="436" alt="The same moment seven times: the classic caption, box, karaoke, minimal, bold and comic looks, and a big hook title at the top" loading="lazy" decoding="async">
+              <figcaption>The six looks, and the hook title.</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Standing or wide</h3><p>The same clip can come out standing (9:16) for Shorts and Reels, or wide (16:9), with the webcam moved to fit.</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/clipkaro-landscape.webp" width="992" height="516" alt="The same stream clip twice: standing (9:16) with the webcam below the game, and wide (16:9) with the webcam in the corner" loading="lazy" decoding="async">
+              <figcaption>One clip, standing and wide.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <ul class="points" role="list">
+          <li><h3>A blind second opinion on every clip</h3><p>An AI critic that never sees the titles judges every idea three times, and weak ones are repaired.</p></li>
+          <li><h3>Your brand on every clip</h3><p>Your own colours, logo and outro go on every clip it makes.</p></li>
+          <li><h3>It learns from your views</h3><p>With PostKaro, it reads how each clip did, once 30 or more clips have numbers, and picks better next time.</p></li>
+          <li><h3>Three ways to run</h3><p>Quick, standard or deep: about 0.3, 0.6 or 1.1 million Claude tokens for a 30-minute video.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section " aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="how-title">How it works</h2>
+          <p>The computer does the mechanical work; the AI only makes the choices an editor would make.</p>
+        </div>
+        <ol class="lines__list lines__list--steps" role="list">
+          <li><span class="lines__n" aria-hidden="true">1</span><h3>Listen</h3><p>It downloads the sound and writes down every word with its exact time, with notes for laughs, a raised voice and big action.</p></li>
+          <li><span class="lines__n" aria-hidden="true">2</span><h3>Pick</h3><p>The AI reads the words and chooses the best moments; a long podcast is read in parts of about 20 minutes at once.</p></li>
+          <li><span class="lines__n" aria-hidden="true">3</span><h3>Judge</h3><p>A blind critic scores every idea three times and repairs the weak ones; joined clips go to the honesty judges.</p></li>
+          <li><span class="lines__n" aria-hidden="true">4</span><h3>Captions</h3><p>Hindi and Hinglish words are written in English letters, and checked.</p></li>
+          <li><span class="lines__n" aria-hidden="true">5</span><h3>Cut</h3><p>Each moment is cut standing, framed on the speaker: in a game, the game on top and the webcam below.</p></li>
+          <li><span class="lines__n" aria-hidden="true">6</span><h3>Edit</h3><p>Zooms, captions, emojis, sound effects, your logo and outro, and the volume evened out.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="next" class="section section--side" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="next-title">What comes next</h2>
+          
+        </div>
+        <ul class="next__list" role="list">
+          <li>3.1.1: fixes from a full test of every part of 3.0 and 3.1.</li>
+          <li>Cheaper models for the helpers, wherever a blind test shows no drop in quality (on hold).</li>
+        </ul>
+        <p class="next__more">Every task and plan for ClipKaro is in the open, on
+          <a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/ClipKaro">its page in Vishwakarma HQ</a>.</p>
+      </div>
+    </section>
+
+    <nav class="tool-nav" aria-label="The family, one tool after another">
+      <div class="container">
+        <ul role="list">
+          <li><a href="tulika-ai.html"><small>Before it</small><strong translate="no">Tulika AI</strong></a></li>
+          <li><a href="editkaro.html"><small>Next in the family</small><strong translate="no">EditKaro</strong></a></li>
+        </ul>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="clipkaro.html">ClipKaro</a></li>
+            <li><a href="editkaro.html">EditKaro</a></li>
+            <li><a href="postkaro.html">PostKaro</a></li>
+            <li><a href="vidur.html">Vidur</a></li>
+            <li><a href="designkaro.html">DesignKaro</a></li>
+            <li><a href="tulika-ai.html">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="designkaro.html">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

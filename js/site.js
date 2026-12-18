@@ -224,6 +224,33 @@
     });
   });
 
+  // ---------- Copy buttons for the lines to type (the clipboard needs HTTPS; without it the button stays hidden) ----------
+  if (navigator.clipboard && window.isSecureContext) {
+    document.querySelectorAll("[data-copy]").forEach((b) => {
+      b.hidden = false;
+      const label = b.textContent;
+      b.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+        catch {
+          // No clipboard access: select the command so Ctrl+C copies it.
+          const code = b.closest(".cmd")?.querySelector("pre");
+          if (code) getSelection().selectAllChildren(code);
+          b.textContent = "Press Ctrl+C";
+        }
+        setTimeout(() => (b.textContent = label), 2500);
+      });
+    });
+  }
+
+  // ---------- Moving to a tool's page: its mascot travels from the card (the page's CSS names the other end) ----------
+  const travellers = () => document.querySelectorAll(".card__mascot, .card__sketch");
+  document.querySelectorAll(".card__open").forEach((a) => a.addEventListener("click", () => {
+    travellers().forEach((m) => { m.style.viewTransitionName = ""; });
+    const m = a.closest(".card")?.querySelector(".card__mascot, .card__sketch");
+    if (m) m.style.viewTransitionName = "tool-mascot";
+  }));
+  addEventListener("pageshow", () => travellers().forEach((m) => { m.style.viewTransitionName = ""; }));   // back again: no name left over
+
   // ---------- Live versions: each repo's newest tag and its number of releases, from GitHub ----------
   // The page carries the versions of its build day; GitHub's answer replaces them. Kept for the visit
   // (GitHub allows 60 calls an hour without a login, and this makes 5).

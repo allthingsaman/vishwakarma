@@ -18,7 +18,8 @@ cd /tmp/vk-serve && python3 -m http.server 8090
 # then open http://localhost:8090/vishwakarma/
 ```
 
-Every link and file address in the site is relative (never starting with `/`).
+Every link and file address in the site is relative (never starting with `/`), except in `404.html`: GitHub shows
+it at any wrong address, so its links start with `/vishwakarma/`.
 
 ## Change the colours or fonts
 
@@ -29,6 +30,13 @@ holds a colour.
 
 `tools/make-media.sh` makes every video, poster and mascot picture in `media/` from the projects on this laptop
 (ffmpeg, one job at a time). Read its top for what it needs.
+
+## The six tool pages
+
+`clipkaro.html`, `editkaro.html`, `postkaro.html`, `vidur.html`, `designkaro.html` and `tulika-ai.html` are made by
+`python3 tools/make-tool-pages.py` from one template and the text inside the script. The header and footer come from
+`contact.html`, so after changing either there, run the script again. Edit a tool's text in the script, not in its
+page: the next run would overwrite the page. It needs `ffprobe` (from ffmpeg) to read picture sizes.
 
 ## Where the work is planned
 

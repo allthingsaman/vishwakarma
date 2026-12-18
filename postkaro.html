@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostKaro: your clips, posted from your own laptop</title>
+  <meta name="description" content="PostKaro posts clips and long videos to YouTube, Instagram and Facebook from one page in your browser, at the times you choose, from your own laptop. ClipKaro makes the clips; PostKaro posts them.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/postkaro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/postkaro.html">
+  <meta property="og:title" content="PostKaro: your clips, posted from your own laptop">
+  <meta property="og:description" content="PostKaro posts clips and long videos to YouTube, Instagram and Facebook from one page in your browser, at the times you choose, from your own laptop. ClipKaro makes the clips; PostKaro posts them.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator&#x27;s channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero" aria-labelledby="tool-title">
+      <div class="container tool-hero__grid">
+        <div class="tool-hero__text">
+          <img class="tool__mascot" src="media/mascots/postkaro.webp" width="480" height="480" alt="PostKaro&#x27;s mascot: a bluebird postman with a satchel of mail" fetchpriority="high">
+          <h1 id="tool-title" class="tool-hero__name" translate="no">PostKaro</h1>
+          <p class="tool-hero__line">ClipKaro makes the clips. PostKaro posts them.</p>
+          <p class="tool-hero__more">To YouTube Shorts, Instagram Reels and your Facebook Page, from one page in your browser where every clip already has its title and caption for each platform. You check, pick the time and where it goes, and press Schedule. There is no PostKaro server: everything stays on your laptop.</p>
+          <p class="tool-hero__meta"><span data-version="PostKaro">v0.18.2</span>, <span data-releases="PostKaro">22</span> releases on GitHub</p>
+          <!-- dk-allow S3: each tool page names its own tool on the button; #get is that page's own section -->
+          <p class="tool-hero__actions"><a class="btn" href="#get">Get PostKaro</a> <a class="hero__more" href="https://github.com/allthingsaman/PostKaro">Open it on GitHub</a></p>
+        </div>
+        <figure class="tool-hero__media media-frame">
+              <img src="media/stills/postkaro-post.webp" width="1400" height="858" alt="PostKaro&#x27;s page for one video: the clip on the left, and its YouTube, Instagram and Facebook cards beside it, each with its own title or caption, each marked Live" fetchpriority="high" decoding="async">
+              <figcaption>PostKaro on the owner's laptop: one clip, live on all three.</figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <section id="get" class="section get" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="section-head">
+          <h2 id="get-title">Get PostKaro</h2>
+          <p>In Claude Code, inside your ClipKaro folder, type:</p>
+        </div>
+        <div class="get__body">
+<div class="cmd">
+              <pre class="cc__term"><code>install PostKaro too</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="install PostKaro too" hidden>Copy</button>
+            </div>
+          <p class="get__say">By hand, in a terminal on a Mac (on Linux, type <code>python3</code> for <code>python3.13</code>):</p>
+<div class="cmd">
+              <pre class="cc__term"><code>git clone https://<wbr>github.com/<wbr>allthingsaman/<wbr>PostKaro.git
+cd PostKaro
+python3.13 install.py
+python3 run.py open</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="git clone https://github.com/allthingsaman/PostKaro.git
+cd PostKaro
+python3.13 install.py
+python3 run.py open" hidden>Copy</button>
+            </div>
+          <h3>What it needs</h3>
+          <ul class="needs" role="list">
+              <li>Windows, Mac or Linux, with Python 3.11 or newer.</li>
+              <li>The PostKaro folder next to your ClipKaro folder; it uses the same ffmpeg.</li>
+              <li>Your own YouTube channel, Instagram account and Facebook Page, connected once on its Accounts page: about 30 to 45 minutes.</li>
+              <li>For YouTube, a Google project of your own. Your logins stay in your computer's password store.</li>
+          </ul>
+          <p class="get__more">Windows steps, and connecting each account: <a href="https://github.com/allthingsaman/PostKaro#readme">PostKaro's README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section " aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="work-title">See it work</h2>
+          <p>One page per video, with every clip and its words for each platform.</p>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>Fix a clip by clicking: the Studio</h3><p>Move a clip's start or end, cut a part out, add a moment, fix a caption word or the framing, and only that clip is made again, in about a minute.</p><p>No commands, no Claude. (It needs ClipKaro 2.10 or newer.)</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/postkaro-studio.webp" width="1320" height="638" alt="PostKaro&#x27;s Studio page for one clip that opens on a hook: the clip playing on the left; on the right, the words around its start and its end as buttons, to pick the word it starts on and the last word it keeps, and the Hook first switch" loading="lazy" decoding="async">
+              <figcaption>The Studio: pick the first and last word, or switch the hook off. From ClipKaro's README.</figcaption>
+            </figure>
+          </li>
+        </ol>
+        <ul class="points" role="list">
+          <li><h3>The words, ready for each platform</h3><p>Every clip already has its own title and caption for YouTube, Instagram and Facebook. Change what you like; a counter turns red when a text is too long.</p></li>
+          <li><h3>You choose the time</h3><p>Post right away, type a time, let it plan the times for you, spread the clips over a few hours or days, or post one every hour, or any gap you like.</p></li>
+          <li><h3>You choose where</h3><p>Switch each platform on or off, for one clip or for all of them, and pick the channel, account or Page. It picks by name when it can.</p></li>
+          <li><h3>It tells you what happened</h3><p>Each post ends as a link to the live post, or as an error in plain words with a Retry button, and a desktop notification either way.</p></li>
+          <li><h3>It reads the views back</h3><p>About 1, 3, 7 and 28 days after each post goes live.</p></li>
+          <li><h3>It warns; it never blocks</h3><p>A login about to run out, or a clip from someone else's video: it tells you, and you decide.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section " aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="how-title">How it works</h2>
+          <p>Six steps, from a finished ClipKaro video to posts that are live.</p>
+        </div>
+        <ol class="lines__list lines__list--steps" role="list">
+          <li><span class="lines__n" aria-hidden="true">1</span><h3>Open the video</h3><p>Click ClipKaro's “Post them” link, or add a ClipKaro project folder.</p></li>
+          <li><span class="lines__n" aria-hidden="true">2</span><h3>Check the words</h3><p>One box per platform; the counter turns red when a text is too long.</p></li>
+          <li><span class="lines__n" aria-hidden="true">3</span><h3>Choose where each clip goes</h3><p>A switch per platform, and the channel, account or Page.</p></li>
+          <li><span class="lines__n" aria-hidden="true">4</span><h3>Pick the times</h3><p>It shows roughly when each post goes live.</p></li>
+          <li><span class="lines__n" aria-hidden="true">5</span><h3>Press Schedule, once</h3><p>A window shows what is about to happen first.</p></li>
+          <li><span class="lines__n" aria-hidden="true">6</span><h3>Watch it go</h3><p>On the Queue and Posted pages, with links to the live posts, newest first.</p></li>
+        </ol>
+        <p class="how__note">YouTube and Facebook go live at their time by themselves, even with the laptop off. Instagram
+          can't schedule, so PostKaro must be running at that time.</p>
+        <div class="table-scroll">
+          <table class="facts-table">
+            <caption>The platforms' own limits, from PostKaro's README</caption>
+            <thead><tr><th scope="col">Platform</th><th scope="col">Limits</th></tr></thead>
+            <tbody>
+              <tr><td>Instagram</td><td>100 posts in 24 hours; at most 5 hashtags; captions up to 2,200 characters.</td></tr>
+              <tr><td>Facebook Reels</td><td>30 Reels in 24 hours per Page; 3 to 90 seconds long; Pages only.</td></tr>
+              <tr><td>YouTube</td><td>Up to 3 minutes counts as a Short; titles up to 100 characters.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" class="section section--side" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="next-title">What comes next</h2>
+          
+        </div>
+        <ul class="next__list" role="list">
+          <li>Reject a clip: designed, and planned next.</li>
+          <li>Long videos on the real platforms: posting a long video is built, and still to be tried on a live account.</li>
+          <li>A last stable release, perhaps 1.0.0.</li>
+        </ul>
+        <p class="next__more">Every task and plan for PostKaro is in the open, on
+          <a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/PostKaro">its page in Vishwakarma HQ</a>.</p>
+      </div>
+    </section>
+
+    <nav class="tool-nav" aria-label="The family, one tool after another">
+      <div class="container">
+        <ul role="list">
+          <li><a href="editkaro.html"><small>Before it</small><strong translate="no">EditKaro</strong></a></li>
+          <li><a href="vidur.html"><small>Next in the family</small><strong translate="no">Vidur</strong></a></li>
+        </ul>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="clipkaro.html">ClipKaro</a></li>
+            <li><a href="editkaro.html">EditKaro</a></li>
+            <li><a href="postkaro.html">PostKaro</a></li>
+            <li><a href="vidur.html">Vidur</a></li>
+            <li><a href="designkaro.html">DesignKaro</a></li>
+            <li><a href="tulika-ai.html">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="designkaro.html">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

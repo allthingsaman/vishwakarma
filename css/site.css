@@ -411,3 +411,179 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 @media (min-width: 48rem) { .lost { grid-template-columns: auto minmax(0, 1fr); } }
 .mark--lost { width: clamp(13rem, 8rem + 16vw, 24rem); }
 .lost .page__head { margin-bottom: 0; }
+
+/* ---------- Moving between pages: a quiet cross-fade; a tool's mascot travels from its card to its page ---------- */
+.site-header { view-transition-name: site-header; }
+.tool__mascot { view-transition-name: tool-mascot; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 160ms var(--ease-in) both page-out; }
+  ::view-transition-new(root) { animation: 240ms var(--ease-out) both page-in; }
+  ::view-transition-group(tool-mascot) { animation-duration: 420ms; animation-timing-function: var(--ease-heavy); }
+  @keyframes page-out { to { opacity: 0; } }
+  @keyframes page-in { from { opacity: 0; } }
+}
+
+/* ---------- A tool's page ---------- */
+.tool-hero { padding-block: var(--space-2xl) calc(var(--section) / 2); }
+.tool-hero__grid { display: grid; gap: var(--space-2xl) var(--space-3xl); align-items: center; }
+@media (min-width: 60rem) { .tool-hero__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.tool-hero__text { display: grid; gap: var(--space-m); justify-items: start; }
+.tool__mascot { width: clamp(7rem, 5rem + 6vw, 10rem); height: auto; }
+.tool-hero__name { font-weight: 800; font-stretch: 75%; line-height: 0.9; letter-spacing: -0.01em; }
+.tool-hero__line {
+  font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--stretch-display);
+  font-size: var(--step-3); line-height: 1.05; max-width: 16em; text-wrap: balance;
+}
+.tool-hero__more { color: var(--text-2); font-size: var(--step-1); }
+.tool-hero__meta { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.tool-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m) var(--space-xl); margin-top: var(--space-s); }
+.tool-hero__note { max-width: 30em; padding-top: var(--space-s); }
+.media-frame :is(img, video) { width: 100%; height: auto; border-radius: var(--radius-2); outline: var(--rule) solid var(--line); background: var(--bg-2); }
+.media-frame > figcaption { margin-top: var(--space-xs); }
+
+/* Get it: the line to type, with a copy button; what it needs, as a drawing's parts list */
+.get__grid { display: grid; gap: var(--space-xl) var(--space-3xl); }
+@media (min-width: 60rem) { .get__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .get__grid .section-head { margin-bottom: 0; } }
+.get__body { display: grid; gap: var(--space-m); }
+.get__say { color: var(--text-2); }
+.cmd { display: grid; gap: var(--space-xs); justify-items: start; }
+.cmd .cc__term { width: 100%; }
+.get__more { color: var(--text-2); }
+.get__more a, .next__more a { color: var(--text); }
+.needs { border-top: var(--rule) solid var(--line-2); margin-top: var(--space-s); }
+.needs li { padding-block: var(--space-s); border-bottom: var(--rule) solid var(--line); color: var(--text-2); }
+.needs h3, .get__body h3 { font-size: var(--step-1); line-height: var(--leading-tight); margin-top: var(--space-m); }
+
+/* See it work: one feature per row, its real video or picture beside it, sides taking turns */
+.features { display: grid; gap: var(--space-4xl); }
+.feature { display: grid; gap: var(--space-l) var(--space-3xl); align-items: center; }
+@media (min-width: 60rem) {
+  .feature { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .feature:nth-child(even) .feature__text { order: 2; }
+}
+.feature__text { display: grid; gap: var(--space-s); }
+.feature__text h3 { font-size: var(--step-3); line-height: 1.05; }
+.feature__text p { color: var(--text-2); font-size: var(--step-1); }
+.feature__media--tall { max-width: 26rem; justify-self: center; }
+
+/* Short points: a grid of small notes under a rule */
+.points { display: grid; gap: var(--space-l) var(--space-2xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin-top: var(--space-3xl); }
+.points > li { display: grid; gap: var(--space-xs); align-content: start; padding-top: var(--space-m); border-top: var(--rule) solid var(--line-2); }
+.points h3 { font-size: var(--step-1); line-height: var(--leading-tight); }
+.points p { color: var(--text-2); }
+.features + .points { margin-top: var(--space-4xl); }
+
+.media-pair { display: grid; gap: var(--space-l); margin-top: var(--space-3xl); }
+@media (min-width: 48rem) { .media-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.media-quad { display: grid; gap: var(--space-2xl) var(--space-l); margin-top: var(--space-2xl); }
+@media (min-width: 48rem) { .media-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.media-quad h3 { font-size: var(--step-1); line-height: var(--leading-tight); margin-bottom: var(--space-xs); }
+
+.how__figure { margin-bottom: var(--space-2xl); }
+.facts-table { max-width: 52rem; }
+.facts-table caption { text-align: start; color: var(--text-2); padding-bottom: var(--space-s); }
+.facts-table td:first-child { color: var(--text); font-weight: var(--weight-strong); }
+.facts-table td { color: var(--text-2); }
+.table-scroll { overflow-x: auto; }
+
+/* What comes next, and the way on to the next tool */
+.next__list { border-top: var(--rule) solid var(--line-2); max-width: 52rem; }
+.next__list li { padding-block: var(--space-m); border-bottom: var(--rule) solid var(--line); font-size: var(--step-1); color: var(--text-2); }
+.next__more { margin-top: var(--space-l); color: var(--text-2); }
+.tool-nav { border-top: var(--rule) solid var(--line); }
+.tool-nav ul { display: grid; gap: var(--space-l); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: var(--space-2xl); }
+.tool-nav li:last-child { text-align: end; }
+.tool-nav a {
+  display: inline-grid; gap: var(--space-3xs); min-height: 2.75rem; text-decoration: none; color: var(--text);
+}
+.tool-nav small { color: var(--text-3); font-size: var(--step--1); }
+.tool-nav strong {
+  font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--stretch-display);
+  font-size: var(--step-3); line-height: 1; text-decoration: underline; text-decoration-color: var(--line-2);
+  text-decoration-thickness: 2px; text-underline-offset: 0.12em;
+}
+.tool-nav a:hover strong { text-decoration-color: var(--accent); }
+
+/* Before and after (DesignKaro's Draggable recipe): without script, before above after, each labelled */
+.compare { position: relative; display: grid; gap: var(--space-m); margin-top: var(--space-2xl); }
+.compare__side { margin: 0; }
+.compare__side img { width: 100%; height: auto; border-radius: var(--radius-2); outline: var(--rule) solid var(--line); }
+.compare__tag {
+  display: inline-block; margin-bottom: var(--space-xs); padding: var(--space-3xs) var(--space-xs);
+  background: var(--bg-3); color: var(--text); font-size: var(--step--1); font-weight: var(--weight-strong); border-radius: var(--radius-1);
+}
+.compare.is-compare { --pos: 50%; gap: 0; touch-action: pan-y; }
+.compare.is-compare :is(.compare__side, .compare__range, .compare__handle) { grid-area: 1 / 1 / 2 / 2; } /* explicit ends: the handle spans the picture, not the caption */
+.compare.is-compare .compare__side--after { clip-path: inset(0 0 0 var(--pos)); }
+.compare.is-compare .compare__tag { position: absolute; top: var(--space-s); margin: 0; z-index: 1; }
+.compare.is-compare .compare__side--before .compare__tag { left: var(--space-s); }
+.compare.is-compare .compare__side--after .compare__tag { right: var(--space-s); }
+.compare__range { position: absolute; inset: 0 0 auto; width: 100%; height: 1px; opacity: 0; pointer-events: none; }
+.compare__handle {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 2.75rem; margin-left: -1.375rem; z-index: 2;
+  display: grid; place-items: center; cursor: ew-resize; touch-action: none;
+}
+.compare__handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--accent); }
+.compare__grip {
+  position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font-weight: var(--weight-strong);
+}
+.compare__range:focus-visible + .compare__handle .compare__grip { outline: 2px solid var(--focus); outline-offset: 3px; }
+.compare-caption { margin-top: var(--space-s); }
+
+/* Tulika AI's phases, as a table */
+.phases td:nth-child(3) { color: var(--text-3); }
+@media (min-width: 40rem) { .phases td:nth-child(3) { white-space: nowrap; } }
+/* On a phone each phase stacks: its name and the rented card on one line, what it can make below */
+@media (max-width: 39.99rem) {
+  .phases thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .phases tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3xs) var(--space-m); padding-block: var(--space-s); border-bottom: var(--rule) solid var(--line); }
+  .phases td { display: block; padding: 0; border: 0; }
+  .phases td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .phases td:nth-child(3):not(:empty)::before { content: "Rented card: "; }
+}
+
+/* Notes inside a tool's sections */
+.subhead { font-size: var(--step-2); line-height: var(--leading-tight); margin-top: var(--space-4xl); }
+.quad__item { margin: 0; }
+.studio__text { display: grid; gap: var(--space-s); max-width: 60ch; margin-top: var(--space-2xl); color: var(--text-2); font-size: var(--step-1); }
+.points--ways h3 {
+  font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--stretch-display);
+  font-size: var(--step-2); line-height: 1.05;
+}
+.made-with {
+  display: grid; gap: var(--space-s); max-width: 52rem; margin-top: var(--space-4xl);
+  padding: var(--space-xl); border: var(--rule) solid var(--line-2); border-radius: var(--radius-2);
+}
+.made-with h3 { font-size: var(--step-1); line-height: var(--leading-tight); }
+.made-with p { color: var(--text-2); }
+.next__lead { max-width: 52rem; margin-top: var(--space-l); font-size: var(--step-1); }
+.tool__sketch .mark__ink { stroke-linecap: round; }
+
+/* A feature whose picture needs the whole width (the before-and-after divider) */
+@media (min-width: 60rem) {
+  .feature--wide { grid-template-columns: minmax(0, 1fr); }
+  .feature--wide .feature__text { order: 0; max-width: 46rem; }
+  .feature:nth-child(even).feature--wide .feature__text { order: 0; }
+}
+
+/* A section whose content is one column of text or a list: on wide screens the heading sits on the left and the
+   content on the right, as in Get it, so the right side of the screen is not left empty */
+@media (min-width: 60rem) {
+  .section--side > .container {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-3xl); align-items: start;
+  }
+  .section--side > .container > .section-head { grid-row: 1 / span 8; margin-bottom: 0; }
+  .section--side > .container > :not(.section-head) { grid-column: 2; }
+  .section--side > .container > .section-head + * { margin-top: 0; }
+  .section--side :is(.next__list, .facts-table) { max-width: none; }
+}
+
+/* How a tool works, step by step: short step names, so a narrow name column and the words close beside it */
+@media (min-width: 60rem) {
+  .lines__list--steps li { grid-template-columns: 4.5rem minmax(0, 16rem) minmax(0, 1fr); }
+  .lines__list--steps p { max-width: 60ch; }
+}
+.how__note { max-width: 60ch; margin-top: var(--space-l); color: var(--text-2); }
+.table-scroll:not(:first-child) { margin-top: var(--space-2xl); }

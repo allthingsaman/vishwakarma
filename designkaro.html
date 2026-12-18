@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DesignKaro: a website designer inside Claude Code</title>
+  <meta name="description" content="DesignKaro designs new websites from a description, and audits, polishes or redesigns existing ones, in any language or framework, so they look made by a person, never AI-generated.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/designkaro.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/designkaro.html">
+  <meta property="og:title" content="DesignKaro: a website designer inside Claude Code">
+  <meta property="og:description" content="DesignKaro designs new websites from a description, and audits, polishes or redesigns existing ones, in any language or framework, so they look made by a person, never AI-generated.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator&#x27;s channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/Draggable.min.js" defer></script>
+  <script src="js/compare.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero" aria-labelledby="tool-title">
+      <div class="container tool-hero__grid">
+        <div class="tool-hero__text">
+          <img class="tool__mascot" src="media/mascots/designkaro.webp" width="480" height="516" alt="DesignKaro&#x27;s mascot: a bowerbird with a colour fan and a sketch, in a frame of twigs" fetchpriority="high">
+          <h1 id="tool-title" class="tool-hero__name" translate="no">DesignKaro</h1>
+          <p class="tool-hero__line">A website designer inside Claude Code.</p>
+          <p class="tool-hero__more">Tell it what your website is for, and it designs the pages. Point it at a website you already have, and it audits it, polishes it or redesigns it. Either way the result looks made by a person, never like the generic page every AI tool makes.</p>
+          <p class="tool-hero__meta"><span data-version="DesignKaro">v1.3.1</span>, <span data-releases="DesignKaro">5</span> releases on GitHub, MIT licence</p>
+          <!-- dk-allow S3: each tool page names its own tool on the button; #get is that page's own section -->
+          <p class="tool-hero__actions"><a class="btn" href="#get">Get DesignKaro</a> <a class="hero__more" href="https://github.com/allthingsaman/DesignKaro">Open it on GitHub</a></p>
+          <p class="lockup__note tool-hero__note">Its mascot is a bowerbird: the bird that designs.</p>
+        </div>
+        <figure class="tool-hero__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="500" poster="media/video/designkaro-conference.webp" aria-label="A film festival site: the dates set huge on a dark page, then the programme holds still and changes session by session while a playhead steps along a time ruler">
+                <source src="media/video/designkaro-conference.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>A film festival site (cinematic: the programme plays as you scroll). A made-up business, designed by DesignKaro. From its README.</span></figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <section id="get" class="section get" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="section-head">
+          <h2 id="get-title">Get DesignKaro</h2>
+          <p>On a Mac or Linux, in a terminal:</p>
+        </div>
+        <div class="get__body">
+<div class="cmd">
+              <pre class="cc__term"><code>git clone https://<wbr>github.com/<wbr>allthingsaman/<wbr>DesignKaro.git ~/<wbr>.claude/<wbr>skills/<wbr>designkaro</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="git clone https://github.com/allthingsaman/DesignKaro.git ~/.claude/skills/designkaro" hidden>Copy</button>
+            </div>
+          <p class="get__say">On Windows, in PowerShell:</p>
+<div class="cmd">
+              <pre class="cc__term"><code>git clone https://<wbr>github.com/<wbr>allthingsaman/<wbr>DesignKaro.git &quot;$env:USERPROFILE\<wbr>.claude\<wbr>skills\<wbr>designkaro&quot;</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="git clone https://github.com/allthingsaman/DesignKaro.git &quot;$env:USERPROFILE\.claude\skills\designkaro&quot;" hidden>Copy</button>
+            </div>
+          <p class="get__say">Then start Claude Code in any folder, and ask:</p>
+<div class="cmd">
+              <pre class="cc__term"><code>Design a website for my bakery in Pune. We bake sourdough and cakes to order. Photos are in ./<wbr>photos.</code></pre>
+            </div>
+          <h3>What it needs</h3>
+          <ul class="needs" role="list">
+              <li>Claude Code.</li>
+              <li>Node.js 22 or newer, and nothing else to install.</li>
+              <li>Chrome, Edge, Chromium or Brave, for its checks in a real browser.</li>
+              <li>ffmpeg, only for scroll videos.</li>
+          </ul>
+          <p class="get__more">More ways to ask, and every command: <a href="https://github.com/allthingsaman/DesignKaro#readme">DesignKaro's README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section " aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="work-title">See it work</h2>
+          <p>The businesses below are made up; the pages are DesignKaro's real work, from its README.</p>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>A new website, from a few lines</h3><p>Describe the business. It asks a few short questions, or decides if you say “go ahead”, picks a look, plans the pages and builds them.</p><p>Then it checks them in a real browser on desktop and phone, fixes what it finds, and hands over the site with a list of the photos and facts it still needs from you.</p></div>
+            <div class="feature__media">
+              <div class="media-pair">
+                <figure class="media-frame media-frame">
+              <img src="media/stills/designkaro-writer.webp" width="1200" height="750" alt="A writer&#x27;s site: a large serif headline, a page made for reading, and a newsletter band" loading="lazy" decoding="async">
+            </figure>
+                <figure class="media-frame media-frame">
+              <img src="media/stills/designkaro-devtool.webp" width="1200" height="750" alt="A developer tool&#x27;s site, dark and technical: install commands and a real sample of the tool&#x27;s output instead of an illustration" loading="lazy" decoding="async">
+            </figure>
+              </div>
+              <p class="caption compare-caption">A writer's site (quiet, editorial), and a developer tool's (dark, technical).</p>
+            </div>
+          </li>
+          <li class="feature feature--wide">
+            <div class="feature__text"><h3>Redesign: the same business, made by a person</h3><p>A typical AI-made page, and the same page after DesignKaro: same business, same order form, same data sent. The purple gradient, the slogan and the made-up numbers are gone.</p><p>Drag the divider, or use the arrow keys.</p></div>
+            <figure class="compare" id="compare-redesign">
+              <div class="compare__side compare__side--before">
+                <span class="compare__tag">Before: a typical AI-made page</span>
+                <img src="media/stills/designkaro-redesign-before.webp" width="1200" height="750" alt="Before: a purple gradient, a gradient headline saying Elevate Your Coffee Experience, two equal buttons" loading="lazy" decoding="async">
+              </div>
+              <div class="compare__side compare__side--after">
+                <span class="compare__tag">After DesignKaro</span>
+                <img src="media/stills/designkaro-redesign-after.webp" width="1200" height="750" alt="After: warm paper, a headline saying where and when the coffee is roasted, with roast days, delivery and shipping set as facts beside it" loading="lazy" decoding="async">
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Divider: percent of the picture showing the before side" hidden>
+              <div class="compare__handle" aria-hidden="true" hidden><span class="compare__grip">&harr;</span></div>
+              <figcaption class="compare-caption">The first screen now says what the business is, where it is, and when it roasts.</figcaption>
+            </figure>
+          </li>
+          <li class="feature feature--wide">
+            <div class="feature__text"><h3>Any website, whatever it is written in</h3><p>Plain HTML, React, Vue, Svelte, Angular, Astro, Python, Ruby on Rails, PHP, Java, .NET, Go, Elixir, Shopify and more. It works inside your own templates and styles.</p><p>Here, the same AI-made page served by a Python Flask app, redesigned inside its own templates.</p></div>
+            <figure class="compare" id="compare-flask">
+              <div class="compare__side compare__side--before">
+                <span class="compare__tag">Flask app, before</span>
+                <img src="media/stills/designkaro-flask-before.webp" width="1200" height="750" alt="The Flask app before: a purple gradient and a centred slogan" loading="lazy" decoding="async">
+              </div>
+              <div class="compare__side compare__side--after">
+                <span class="compare__tag">Same Flask app, after</span>
+                <img src="media/stills/designkaro-flask-after.webp" width="1200" height="750" alt="The same Flask app after: parchment paper, the price list and the order form on the first screen" loading="lazy" decoding="async">
+              </div>
+              <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Divider: percent of the picture showing the before side" hidden>
+              <div class="compare__handle" aria-hidden="true" hidden><span class="compare__grip">&harr;</span></div>
+              <figcaption class="compare-caption">Every route and form field stayed the same.</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Scroll stories</h3><p>Motion from its lab of tested animations: a route drawn by the scroll, a section that slides sideways and holds still. Recorded in a real browser while the page scrolls.</p></div>
+            <div class="feature__media">
+              <div class="media-pair">
+                <figure class="media-frame player">
+              <video muted playsinline preload="none" width="800" height="500" poster="media/video/designkaro-route.webp" aria-label="A train line drawn as the page scrolls: the train rides the end of the line, and the count goes from 1 of 7 to 7 of 7 stations as it reaches each one">
+                <source src="media/video/designkaro-route.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>A route drawn by the scroll.</span></figcaption>
+            </figure>
+                <figure class="media-frame player">
+              <video muted playsinline preload="none" width="800" height="500" poster="media/video/designkaro-focus.webp" aria-label="Seven steps sliding sideways while the section holds still; the step nearest the middle is at full strength and a counter reads Step 1 of 7 to Step 7 of 7">
+                <source src="media/video/designkaro-focus.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>A sideways section with a focus line.</span></figcaption>
+            </figure>
+              </div>
+              <p class="caption compare-caption">Two scroll stories, as they play.</p>
+            </div>
+          </li>
+        </ol>
+        <ul class="points" role="list">
+          <li><h3>Why its sites don't look AI-made</h3><p>It bans the usual defaults, like the purple-to-blue gradient, the centred headline with two buttons and fake testimonials, and checks for them: 92 checks in the code, and 27 more in a real browser.</p></li>
+          <li><h3>Your real material, never invented</h3><p>Missing photos and facts become marked slots for you to fill. It never makes up numbers, reviews, logos or people.</p></li>
+          <li><h3>55 looks, in 11 families</h3><p>From quiet and editorial to bold and loud, and an Indian family for Hindi and English together. It suggests three that fit; your own brand gets a look of its own.</p></li>
+          <li><h3>Motion as a budget</h3><p>Still, quiet (the default) or cinematic. Every page stays complete with motion off and with JavaScript off.</p></li>
+          <li><h3>App screens too</h3><p>Dashboards, admin panels and tools get their own rules: tables, charts, loading and empty states.</p></li>
+          <li><h3>The look, in any stack</h3><p>Its tokens go out as CSS, SCSS, Less, Tailwind, Flutter, Jetpack Compose, SwiftUI or Android.</p></li>
+        </ul>
+        <aside class="made-with" data-reveal>
+          <h3>This site was made with it</h3>
+          <p>Vishwakarma's site is DesignKaro's work: the blueprint look, the one-video journey on the home page, the
+            before-and-after divider above, and its checks on every page before it was handed over.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="how" class="section " aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="how-title">How it works</h2>
+          <p>It shows you its plan first: the look, the pages, and what each page shows.</p>
+        </div>
+        <ol class="lines__list lines__list--steps" role="list">
+          <li><span class="lines__n" aria-hidden="true">1</span><h3>You describe it</h3><p>What the site is for, who visits it, and what you have: photos, facts, a brand.</p></li>
+          <li><span class="lines__n" aria-hidden="true">2</span><h3>The plan</h3><p>A look that fits, the pages, and the one thing a visitor should remember.</p></li>
+          <li><span class="lines__n" aria-hidden="true">3</span><h3>The build</h3><p>Home page first, hero first, then the rest, in your stack.</p></li>
+          <li><span class="lines__n" aria-hidden="true">4</span><h3>The checks</h3><p>In the code, and in a real browser on desktop and phone; it fixes what they find.</p></li>
+          <li><span class="lines__n" aria-hidden="true">5</span><h3>The hand-over</h3><p>The site, the check results, the screenshots, and a list of what to send.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="next" class="section section--side" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="next-title">What comes next</h2>
+          
+        </div>
+        <p class="next__lead">DesignKaro is complete; what is left is polish and new ideas. It also designs the screens of the other Vishwakarma tools.</p>
+        <p class="next__more">Every task and plan for DesignKaro is in the open, on
+          <a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/DesignKaro">its page in Vishwakarma HQ</a>.</p>
+      </div>
+    </section>
+
+    <nav class="tool-nav" aria-label="The family, one tool after another">
+      <div class="container">
+        <ul role="list">
+          <li><a href="vidur.html"><small>Before it</small><strong translate="no">Vidur</strong></a></li>
+          <li><a href="tulika-ai.html"><small>Next in the family</small><strong translate="no">Tulika AI</strong></a></li>
+        </ul>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="clipkaro.html">ClipKaro</a></li>
+            <li><a href="editkaro.html">EditKaro</a></li>
+            <li><a href="postkaro.html">PostKaro</a></li>
+            <li><a href="vidur.html">Vidur</a></li>
+            <li><a href="designkaro.html">DesignKaro</a></li>
+            <li><a href="tulika-ai.html">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="designkaro.html">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vidur: an AI advisor in your Telegram</title>
+  <meta name="description" content="Vidur is a creator&#x27;s AI advisor in Telegram: blunt advice from real numbers, Instagram pages run by himself, replies to every comment and a LinkedIn post in your voice, on your own free server.">
+  <link rel="canonical" href="https://allthingsaman.github.io/vishwakarma/vidur.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vishwakarma">
+  <meta property="og:url" content="https://allthingsaman.github.io/vishwakarma/vidur.html">
+  <meta property="og:title" content="Vidur: an AI advisor in your Telegram">
+  <meta property="og:description" content="Vidur is a creator&#x27;s AI advisor in Telegram: blunt advice from real numbers, Instagram pages run by himself, replies to every comment and a LinkedIn post in your voice, on your own free server.">
+  <meta property="og:image" content="https://allthingsaman.github.io/vishwakarma/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Vishwakarma mark, a swan drawn with a compass, beside the name and the line: six AI tools that run a creator&#x27;s channel, from the idea to the post.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <!-- dk-allow S2: this page's links go back to Home's sections, so they carry the path; Home's own links are bare fragments -->
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="./#journey">How it works</a></li>
+          <li><a href="./#family">The family</a></li>
+          <li><a href="./#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tool-hero" aria-labelledby="tool-title">
+      <div class="container tool-hero__grid">
+        <div class="tool-hero__text">
+          <img class="tool__mascot" src="media/mascots/vidur.webp" width="280" height="280" alt="Vidur&#x27;s mascot: a wise old counsellor in a turban, in a blue circle" fetchpriority="high">
+          <h1 id="tool-title" class="tool-hero__name" translate="no">Vidur</h1>
+          <p class="tool-hero__line">An AI advisor in your Telegram, who runs your Instagram pages by himself.</p>
+          <p class="tool-hero__more">Blunt advice from real numbers, never flattery, and the daily work done: news posts, memes, replies to comments, and a LinkedIn post in your voice. He runs on your own free server, and answers in the language you write in: Hindi, Hinglish or English.</p>
+          <p class="tool-hero__meta"><span data-version="Advisor-Vidur">v1.20.0</span>, <span data-releases="Advisor-Vidur">9</span> releases on GitHub, MIT licence</p>
+          <!-- dk-allow S3: each tool page names its own tool on the button; #get is that page's own section -->
+          <p class="tool-hero__actions"><a class="btn" href="#get">Get Vidur</a> <a class="hero__more" href="https://github.com/allthingsaman/Advisor-Vidur">Open him on GitHub</a></p>
+          <p class="lockup__note tool-hero__note">Named after Vidura, the counsellor in the Mahabharata who told the king the truth, even when the king didn't want to hear it.</p>
+        </div>
+        <figure class="tool-hero__media media-frame player">
+              <video muted playsinline preload="none" width="800" height="452" poster="media/video/vidur-posts.webp" aria-label="Real posts from two Instagram pages Vidur runs: news posts from checked sources, memes and carousels">
+                <source src="media/video/vidur-posts.mp4" type="video/mp4">
+              </video>
+              <figcaption class="player__bar"><span>Real output from two Instagram pages he runs, not mock-ups. Every card is drawn by his own code. From Vidur's README.</span></figcaption>
+            </figure>
+      </div>
+    </section>
+
+    <section id="get" class="section get" aria-labelledby="get-title">
+      <div class="container get__grid">
+        <div class="section-head">
+          <h2 id="get-title">Get Vidur</h2>
+          <p>Try his core on your own computer first: it runs without the chat, without internet and without keys. In a terminal:</p>
+        </div>
+        <div class="get__body">
+<div class="cmd">
+              <pre class="cc__term"><code>git clone https://<wbr>github.com/<wbr>allthingsaman/<wbr>Advisor-Vidur.git
+cd Advisor-Vidur
+pip install pyyaml
+mkdir -p private &amp;&amp; cp settings/<wbr>vidur.example.yaml private/<wbr>vidur.yaml
+python -m vidur check
+python -m unittest</code></pre>
+              <button class="btn btn--quiet" type="button" data-copy="git clone https://github.com/allthingsaman/Advisor-Vidur.git
+cd Advisor-Vidur
+pip install pyyaml
+mkdir -p private &amp;&amp; cp settings/vidur.example.yaml private/vidur.yaml
+python -m vidur check
+python -m unittest" hidden>Copy</button>
+            </div>
+          <p class="get__say">Then fill in <code>private/vidur.yaml</code>: your name, your channels. To run him for real, <a href="https://github.com/allthingsaman/Advisor-Vidur/blob/main/docs/run-your-own.md">the step-by-step guide</a> sets up your server, your keys, your settings and his persona, then deploys him.</p>
+
+          <h3>What it needs</h3>
+          <ul class="needs" role="list">
+              <li>Python 3.11 or newer.</li>
+              <li>A server that stays on: a free cloud server works. It is yours; there is no Vidur server.</li>
+              <li>Your own Telegram bot, a free AI key and a YouTube Data API key, kept on your server.</li>
+              <li>The free, open-source chat assistant he plugs into; the guide installs it.</li>
+              <li>Only if you want them: sign-ins for Instagram, LinkedIn and Gmail, each your own.</li>
+          </ul>
+          <p class="get__more">All of it, step by step: <a href="https://github.com/allthingsaman/Advisor-Vidur#readme">Vidur's README</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section " aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="work-title">See it work</h2>
+          <p>Real screenshots from the owner's own Telegram, and real cards he drew. From Vidur's repo.</p>
+        </div>
+        <ol class="features" role="list">
+          <li class="feature">
+            <div class="feature__text"><h3>Instagram pages that run themselves</h3><p>News posts from checked stories: a story goes out only when a second source reports it, and rumours, leaks, spoilers, politics, religion and crime stay out.</p><p>Each card is drawn by his code on the story's own picture. A critic checks every card, and a weak one is drawn again. The preview comes to your Telegram, with Post now and Skip.</p></div>
+            <div class="feature__media">
+              <div class="media-pair">
+                <figure class="media-frame media-frame">
+              <img src="media/stills/vidur-post-framed.webp" width="1080" height="1080" alt="A news card: the story&#x27;s picture in a frame, the headline and a short line below, the source and date at the bottom" loading="lazy" decoding="async">
+            </figure>
+                <figure class="media-frame media-frame">
+              <img src="media/stills/vidur-post-split.webp" width="1080" height="1080" alt="A news card: the story&#x27;s picture across the top, the headline and a short line below, the source and date at the bottom" loading="lazy" decoding="async">
+            </figure>
+              </div>
+              <p class="caption compare-caption">Two looks of a news card, both drawn by his code.</p>
+            </div>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>LinkedIn in your voice, only on your tap</h3><p>Each evening, a post written from your real work, your commits and releases, with a picture card. Where only you know something, he leaves a gap for you to fill.</p><p>Nothing goes to LinkedIn without your tap.</p></div>
+            <figure class="feature__media media-frame">
+              <img src="media/stills/vidur-linkedin-tap.webp" width="1000" height="652" alt="Two Telegram screens: the 7 PM LinkedIn post with its picture card, and the draft with a gap to fill and the Post and Skip buttons" loading="lazy" decoding="async">
+              <figcaption>From the owner's chat: the 7 PM post, and one tap on Post sends it.</figcaption>
+            </figure>
+          </li>
+          <li class="feature">
+            <div class="feature__text"><h3>Your numbers, and blunt advice</h3><p>The 7 AM update and the 9 AM report show where you stand and the one thing to do today.</p><p>He also rates video ideas from the numbers, writes a script pack for one, checks every new video after 72 hours, and looks back at the week on Sunday.</p></div>
+            <div class="feature__media">
+              <div class="media-pair">
+                <figure class="media-frame media-frame">
+              <img src="media/stills/vidur-7am.webp" width="500" height="652" alt="The 7 AM update in Telegram: the idea for today, then the numbers behind it, blurred" loading="lazy" decoding="async">
+            </figure>
+                <figure class="media-frame media-frame">
+              <img src="media/stills/vidur-9am.webp" width="500" height="652" alt="The 9 AM report in Telegram: the heading, then yesterday, the plan and the goal, blurred" loading="lazy" decoding="async">
+            </figure>
+              </div>
+              <p class="caption compare-caption">A morning in the owner's Telegram: the 7 AM update and the 9 AM report. His channel numbers are blurred here.</p>
+            </div>
+          </li>
+        </ol>
+        <ul class="points" role="list">
+          <li><h3>Memes he makes and posts himself</h3><p>Five a day per page, written on a library of 500 templates. A judge picks the best, and below the bar the slot stays empty. Never a joke on a religion, caste or community.</p></li>
+          <li><h3>Reels with a trending song</h3><p>The day's first carousel and GIF memes become 9:16 Reels, with a song trending on Instagram: that one, another, your own, or none.</p></li>
+          <li><h3>A reply to every comment</h3><p>On YouTube and Instagram, 10 to 60 minutes later, in the person's language, from what the video really says. Abuse is hidden, at most 15 replies an hour, and a reply that would speak for you waits for your yes.</p></li>
+          <li><h3>A DM to everyone who asks</h3><p>Send a reel's link in the chat, and everyone who comments for the guide gets your DM. It slows down before Instagram's limit.</p></li>
+          <li><h3>The scout</h3><p>The most-viewed new videos to clip, news on the topics you follow, and new jobs that fit you.</p></li>
+          <li><h3>Everything from the chat</h3><p>Say “make a meme on this” or “pause the news scout”. A setting change has an undo.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="section " aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="how-title">How it works</h2>
+          <p>Your machine, your data. There is no Vidur server, and the makers receive nothing.</p>
+        </div>
+        <ol class="lines__list lines__list--steps" role="list">
+          <li><span class="lines__n" aria-hidden="true">1</span><h3>You, on Telegram</h3><p>Chat in Hindi, Hinglish or English, and tap Post, Skip or Approve. A second bot speaks only when something needs you.</p></li>
+          <li><span class="lines__n" aria-hidden="true">2</span><h3>Your own server</h3><p>A free cloud server runs his chat, his tools and guards, and his core: plain Python and a small database.</p></li>
+          <li><span class="lines__n" aria-hidden="true">3</span><h3>Timed jobs, day and night</h3><p>The 7 AM brief, the 9 AM report, news posts, memes, Reels, replies, the 7 PM LinkedIn card, the scout, and learning at 1 AM.</p></li>
+          <li><span class="lines__n" aria-hidden="true">4</span><h3>He reads</h3><p>Your YouTube numbers (read-only), the news, trends, release calendars, other pages' memes and job boards.</p></li>
+          <li><span class="lines__n" aria-hidden="true">5</span><h3>He posts and replies</h3><p>On Instagram and YouTube comments; LinkedIn and e-mail only on your tap.</p></li>
+          <li><span class="lines__n" aria-hidden="true">6</span><h3>He thinks with free AI models</h3><p>And the AI never presses a publish button: posting is done by code.</p></li>
+        </ol>
+        <p class="how__note"><strong>Free to run.</strong> Free AI models (the next key is used only when the first runs
+          out), the free YouTube quota and a free cloud server are enough.</p>
+      </div>
+    </section>
+
+    <section id="next" class="section section--side" aria-labelledby="next-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 id="next-title">What comes next</h2>
+          
+        </div>
+        <ul class="next__list" role="list">
+          <li>Running every day, and growing: new ideas keep coming.</li>
+          <li>New features start as tasks; quick tuning of his prompts and his critic stays direct, so Vidur keeps his speed.</li>
+          <li>Every AI step is tested on the laptop, with the server's models, before it is deployed.</li>
+        </ul>
+        <p class="next__more">Every task and plan for Vidur is in the open, on
+          <a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/Vidur">its page in Vishwakarma HQ</a>.</p>
+      </div>
+    </section>
+
+    <nav class="tool-nav" aria-label="The family, one tool after another">
+      <div class="container">
+        <ul role="list">
+          <li><a href="postkaro.html"><small>Before it</small><strong translate="no">PostKaro</strong></a></li>
+          <li><a href="designkaro.html"><small>Next in the family</small><strong translate="no">DesignKaro</strong></a></li>
+        </ul>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="clipkaro.html">ClipKaro</a></li>
+            <li><a href="editkaro.html">EditKaro</a></li>
+            <li><a href="postkaro.html">PostKaro</a></li>
+            <li><a href="vidur.html">Vidur</a></li>
+            <li><a href="designkaro.html">DesignKaro</a></li>
+            <li><a href="tulika-ai.html">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="./">Home</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="designkaro.html">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
