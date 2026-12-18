@@ -24,11 +24,12 @@ gif() {   # gif <source.gif> <name>
   ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$2.webp"
 }
 
-# A posted clip → a short 540×960 piece (ClipKaro opens every clip on its hook, so most start at 0).
+# A posted clip → a short 720×1280 piece in high quality. Each one starts on a b-roll picture, never on the owner's
+# face, so its poster (the first frame) is a good picture (his word, 18 Dec 2026).
 clip() {  # clip <source.mp4> <name> <start second> <seconds>
-  ff -ss "$3" -t "$4" -i "$1" -an -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart \
-     -vf "scale=540:960:flags=lanczos,fps=30" "media/video/$2.mp4"
-  ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 82 "media/video/$2.webp"
+  ff -ss "$3" -t "$4" -i "$1" -an -c:v libx264 -preset slow -crf 20 -profile:v high -pix_fmt yuv420p -movflags +faststart \
+     -vf "scale=720:1280:flags=lanczos,fps=30" "media/video/$2.mp4"
+  ff -i "media/video/$2.mp4" -frames:v 1 -c:v libwebp -quality 86 "media/video/$2.webp"
 }
 
 # A picture → WebP, at most <width> px wide (pictures are shown at about half that on a big screen).
@@ -46,9 +47,9 @@ for g in conference route focus; do gif "$VK/DesignKaro/docs/images/$g.gif" "des
 
 echo "clips that went live on YouTube (the owner's own channel)"
 OUT="$VK/ClipKaro/output"
-clip "$OUT/ye-kya-bawasir-bana-diye-ho-be-aadipurus-cpJK4-2n5Ew/edited/02-ramayan-mahabharat-pe-film-banni-hi-nahi.mp4" clip-review 0 7
-clip "$OUT/what-is-that-spine-creature-in-attack-on-CZy8HW0yeF4/edited/01-aot-spine-creature-is-real.mp4" clip-broll 7 7   # the b-roll picture and its label
-clip "$OUT/afterlife-kya-hai-afterlife-explained-by-FTc9jkoDXoc/edited/01-marne-ke-baad-sab-alag-jagah-kyun-jaate.mp4" clip-explainer 0 7
+clip "$OUT/gods-ko-kisne-banaya-origin-of-gods-in-m-7GKXC-w3rws/edited/02-bhagwan-ko-kisne-banaya.mp4" clip-gods 39 7          # comic-book gods, the Eternals, clouds
+clip "$OUT/shinchan-ka-future-kya-hai-shinchan-adul-Sd2cab4yr_o/edited/01-bada-hokar-shinchan-superhero-banta-hai.mp4" clip-shinchan 30 7  # the glowing city, then the flying hero
+clip "$OUT/mutants-inhumans-mai-kya-fark-hai-aur-ye-Z7tyM5pm7wM/edited/01-celestials-hi-asli-bhagwan-hain.mp4" clip-cosmos 7 7               # Earth from space, the Celestials
 
 echo "Tulika AI's Phase 0 film (made by code alone)"
 ff -i "$VK/TulikaAI/phase0/results/engine-hyperframes.mp4" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishwakarma: six AI tools that run a creator's channel</title>
+  <meta name="description" content="ClipKaro, EditKaro, PostKaro, Vidur, DesignKaro and Tulika AI: six tools that take a creator's video from the idea to the post, on their own computer, in English, Hindi and Hinglish.">
+  <meta name="theme-color" content="#051228">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Hold the opening back until the motion script has prepared it; never under reduced motion, never over 2 s.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion-wait");
+      setTimeout(() => document.documentElement.classList.remove("motion-wait"), 2000);
+    }
+  </script>
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/SplitText.min.js" defer></script>
+  <script src="js/vendor/DrawSVGPlugin.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container site-header__row">
+      <a class="brand" href="./" aria-label="Vishwakarma, home">
+        <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <g transform="translate(-17.5 -13.3) scale(0.24)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="19">
+            <path class="mark-ink" d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+            <circle class="mark-ink mark-ink--fill" cx="150" cy="106" r="11"/>
+            <path class="mark-ink" d="M124 244 A136 136 0 0 0 314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 246 226"/>
+            <path class="mark-beak" d="M132 104 L98 113 L134 113 Z" stroke-width="8"/>
+          </g>
+        </svg>
+        <span class="brand__name" translate="no">Vishwakarma</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
+      <nav id="site-menu" class="site-nav" aria-label="Main">
+        <ul role="list">
+          <li><a href="#journey">How it works</a></li>
+          <li><a href="#family">The family</a></li>
+          <li><a href="#tulika">Tulika AI</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/allthingsaman">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <div class="lockup">
+            <svg class="mark" viewBox="0 0 400 400" role="img" aria-labelledby="mark-title" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <title id="mark-title">The Vishwakarma mark: a hamsa, the swan Vishwakarma rides, drawn with a compass</title>
+              <g class="mark__guides">
+                <circle data-draw cx="200" cy="200" r="172"/>
+                <path data-draw d="M28 200 H372"/>
+                <path data-draw d="M200 28 V372"/>
+                <circle class="mark__dash" cx="242" cy="238" r="44"/>
+              </g>
+              <g transform="translate(-24 2)">
+                <g class="mark__ink">
+                  <path data-draw d="M124 244 A136 136 0 0 0 314 236"/>
+                  <path data-draw d="M314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 243 219 A16 16 0 0 0 259 235 A10 10 0 0 0 269 225"/>
+                  <path data-draw d="M314 236 C330 232 342 222 350 204"/>
+                  <path data-draw d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+                  <circle data-draw cx="150" cy="106" r="13"/>
+                </g>
+                <path class="mark__beak" d="M138 103 L102 112 L139 110 Z"/>
+                <circle class="mark__eye" cx="153" cy="103" r="2.6"/>
+              </g>
+              <path class="mark__ink mark__water" data-draw d="M92 300 H308"/>
+            </svg>
+            <p class="lockup__names">
+              <span class="lockup__name" translate="no">Vishwakarma</span>
+              <span class="lockup__note">Named after the architect of the gods in Hindu stories, who rides a swan.</span>
+            </p>
+          </div>
+          <h1 id="hero-title" class="hero__title">Six AI tools that run<br> a creator's channel,<br> from the idea to the post.</h1>
+          <p class="hero__lead" data-hero-after>On the creator's own computer, in English, Hindi and Hinglish. Five are ready today, on GitHub, with nothing to pay beyond a Claude plan.</p>
+          <p class="hero__actions" data-hero-after>
+            <a class="btn" href="#journey">Follow one video</a>
+            <a class="hero__more" href="contact.html">Contact</a>
+          </p>
+        </div>
+
+        <figure class="reel" data-hero-after aria-labelledby="reel-caption">
+          <div class="reel__frames">
+            <div class="reel__frame">
+              <video muted playsinline preload="none" width="720" height="1280" poster="media/video/clip-gods.webp" aria-label="Clip: “Bhagwan Ko Kisne Banaya”">
+                <source src="media/video/clip-gods.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel__frame">
+              <video muted playsinline preload="none" width="720" height="1280" poster="media/video/clip-cosmos.webp" aria-label="Clip: “Celestials Hi Asli Bhagwan Hain”">
+                <source src="media/video/clip-cosmos.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="reel__frame">
+              <video muted playsinline preload="none" width="720" height="1280" poster="media/video/clip-shinchan.webp" aria-label="Clip: “Bada Hokar Shinchan Superhero Banta Hai”">
+                <source src="media/video/clip-shinchan.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption id="reel-caption" class="reel__caption">
+            <span>Clips ClipKaro made from its maker's own videos, as they went out on YouTube (a few seconds of each, without sound).</span>
+            <button class="reel__control btn btn--quiet" type="button" hidden>Play the clips</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mast" translate="no">Vishwakarma</p>
+      <div class="site-footer__grid">
+        <nav aria-labelledby="foot-family">
+          <h2 id="foot-family" class="site-footer__head">The family</h2>
+          <ul role="list">
+            <li><a href="https://github.com/allthingsaman/ClipKaro">ClipKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/EditKaro">EditKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/PostKaro">PostKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/Advisor-Vidur">Vidur</a></li>
+            <li><a href="https://github.com/allthingsaman/DesignKaro">DesignKaro</a></li>
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ/tree/main/TulikaAI">Tulika AI</a> (planned)</li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="foot-more">
+          <h2 id="foot-more" class="site-footer__head">More</h2>
+          <ul role="list">
+            <li><a href="https://github.com/allthingsaman/Vishwakarma-HQ">Every task and spec, in the open</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://github.com/allthingsaman">allthingsaman on GitHub</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__note">Built by one creator, <a href="https://github.com/allthingsaman">allthingsaman</a>.
+          Designed with <a href="https://github.com/allthingsaman/DesignKaro">DesignKaro</a>, one of the six.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
