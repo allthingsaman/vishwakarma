@@ -61,7 +61,11 @@ for s in chat-day.jpg chat-tap.jpg card-instagram.jpg card-linkedin.png post-fra
   still "$VK/Vidur/docs/images/$s" "vidur-${s%.*}" 1200; done
 for s in storyboard.png critic.png how-it-works.png library.png resolve-broll.jpg resolve-face.jpg; do
   still "$VK/EditKaro/docs/media/$s" "editkaro-${s%.*}" 1400; done
-for s in studio caption-looks captions-clear landscape; do still "$VK/ClipKaro/docs/media/$s.png" "clipkaro-$s" 1400; done
+for s in caption-looks captions-clear landscape; do still "$VK/ClipKaro/docs/media/$s.png" "clipkaro-$s" 1400; done
+still "$VK/ClipKaro/docs/media/studio.png" postkaro-studio 1400      # PostKaro's Studio, shown in ClipKaro's README
+# media/stills/postkaro-post.webp is a screenshot of the running PostKaro (its page for one video, #/post/<id>), taken
+# on 18 Dec 2026 at 1440x900 and cropped to the page: PostKaro's README has no screenshots of its own. To take it
+# again: PostKaro's memory note "screenshot-postkaro-ui" (the key stays out of every file and output).
 for s in redesign-before redesign-after flask-before flask-after writer devtool; do
   still "$VK/DesignKaro/docs/images/$s.webp" "designkaro-$s" 1400; done
 # Vidur's day in Telegram has three panels: the 7 AM advice starts the journey, the 9 AM report ends it.

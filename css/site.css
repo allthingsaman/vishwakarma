@@ -201,6 +201,115 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
   .journey.is-sequenced .journey__media :is(img, video) { max-height: clamp(14rem, 100svh - 23rem, 38rem); }
 }
 
+/* ---------- Sections after the opening: a hairline above, a heading and one line ---------- */
+.section { border-top: var(--rule) solid var(--line); padding-block: calc(var(--section) * 0.75); }
+.section-head { display: grid; gap: var(--space-s); margin-bottom: var(--space-2xl); max-width: 46rem; }
+.section-head p { font-size: var(--step-1); color: var(--text-2); }
+
+/* The week: the chores on the left, the tool that takes each on the right, like a drawing's title block */
+.week__grid { display: grid; gap: var(--space-2xl); }
+@media (min-width: 60rem) { .week__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+.week__text { display: grid; gap: var(--space-m); }
+.week__text p { font-size: var(--step-1); color: var(--text-2); }
+.week__list { border-top: var(--rule) solid var(--line-2); }
+.week__list li {
+  display: flex; align-items: center; gap: var(--space-s); min-height: 3.5rem;
+  border-bottom: var(--rule) solid var(--line);
+}
+.week__chore { flex: 1 1 auto; display: flex; align-items: center; color: var(--text-2); font-size: var(--step-1); }
+.week__chore::after { content: ""; flex: 1 1 1rem; margin-inline: var(--space-s); border-bottom: var(--rule) dashed var(--line-2); }
+.week__tool {
+  display: inline-flex; align-items: center; gap: var(--space-xs);
+  font-family: var(--font-display); font-weight: var(--weight-display); font-stretch: var(--stretch-display);
+  font-size: var(--step-1);
+}
+.week__tool img { width: 2.25rem; height: 2.25rem; object-fit: contain; }
+
+/* The family: six cards; the whole card opens the tool */
+.family__grid { display: grid; gap: var(--space-l); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.card {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: var(--space-s);
+  padding: var(--space-l); background: var(--bg-2);
+  border: var(--rule) solid var(--line); border-radius: var(--radius-3);
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+.card:hover { border-color: var(--line-2); }
+.card__mascot { width: 6.5rem; height: 6.5rem; object-fit: contain; }
+.card__name { font-size: var(--step-3); }
+.card__line { color: var(--text-2); }
+.card__meta { color: var(--text-3); font-variant-numeric: tabular-nums; }
+.card__open {
+  display: inline-flex; align-items: center; min-height: 2.75rem; justify-self: start;
+  font-weight: var(--weight-strong); color: var(--text); text-decoration-color: var(--accent);
+}
+.card__open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card--planned { background: transparent; border-style: dashed; border-color: var(--line-2); }
+
+/* It lives in Claude Code: native tabs; without script every panel shows, each with its heading */
+.cc__tablist {
+  display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-xs);
+  border-bottom: var(--rule) solid var(--line); margin-bottom: var(--space-xl);
+}
+.cc__tablist [role="tab"] {
+  min-height: 2.75rem; padding: var(--space-xs) var(--space-m); border: 0; background: none;
+  color: var(--text-2); font: inherit; font-size: var(--step-1); cursor: pointer;
+}
+.cc__tablist [role="tab"]:hover { color: var(--text); }
+.cc__tablist [aria-selected="true"] { color: var(--text); font-weight: var(--weight-strong); box-shadow: inset 0 -2px var(--accent); }
+.cc__panel { display: grid; gap: var(--space-l) var(--space-2xl); align-items: start; }
+.cc__panel + .cc__panel { margin-top: var(--space-3xl); }
+.is-tabbed .cc__panel + .cc__panel { margin-top: 0; }
+.is-tabbed .cc__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 60rem) {
+  .cc__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .cc__name { grid-column: 1 / -1; }
+}
+.cc__label { color: var(--text-3); margin-bottom: var(--space-xs); }
+.cc__term {
+  margin: 0; padding: var(--space-l); background: var(--bg-2);
+  border: var(--rule) solid var(--line); border-radius: var(--radius-2);
+  font-family: var(--font-mono); font-size: var(--step-0); line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-2);
+}
+.cc__you { color: var(--accent); }
+.cc__get :is(img, video) { width: 100%; height: auto; border-radius: var(--radius-2); outline: var(--rule) solid var(--line); background: var(--bg-2); }
+.cc__get > figcaption { margin-top: var(--space-xs); }
+
+/* The lines that don't move: seven promises, numbered large */
+.lines__list { display: grid; gap: var(--space-xl) var(--space-2xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.lines__list li {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-m); row-gap: var(--space-xs);
+  align-content: start; padding-top: var(--space-l); border-top: var(--rule) solid var(--line-2);
+}
+.lines__n {
+  grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-stretch: 75%;
+  font-size: var(--step-5); line-height: 0.8; color: var(--accent);
+}
+.lines__list h3 { font-size: var(--step-2); }
+.lines__list p { color: var(--text-2); }
+
+/* Tulika AI, the next one */
+.tulika__grid { display: grid; gap: var(--space-2xl); }
+@media (min-width: 60rem) {
+  .tulika__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+  .tulika__film { position: sticky; top: var(--space-xl); }
+}
+.tulika__text { display: grid; gap: var(--space-m); }
+.tulika__text > p { color: var(--text-2); }
+.tulika__lead { font-size: var(--step-1); }
+.tulika__head { font-size: var(--step-2); margin-top: var(--space-s); }
+.tulika__ways li { padding-block: var(--space-s); border-bottom: var(--rule) solid var(--line); color: var(--text-2); }
+.tulika__ways strong { color: var(--text); font-weight: var(--weight-strong); }
+.tulika__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m) var(--space-xl); margin-top: var(--space-s); }
+.tulika__actions a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--text); }
+.tulika__film video { outline: var(--rule) solid var(--line); }
+
+/* Built by one creator */
+.built__grid { display: grid; gap: var(--space-l) var(--space-2xl); }
+@media (min-width: 60rem) { .built__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+.built__text { display: grid; gap: var(--space-m); font-size: var(--step-1); color: var(--text-2); }
+.built__text a:not(.btn) { color: var(--text); }
+
 /* ---------- Footer (Mast: the name set across the width) ---------- */
 .site-footer { border-top: var(--rule) solid var(--line); padding-block: var(--space-3xl) var(--space-2xl); }
 .mast {

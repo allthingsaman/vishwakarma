@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- The share picture (media/share.png, 1200 x 630), drawn by tools/make-share.sh with headless Chrome. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--font-body); }
+  .sheet { position: relative; height: 100%; display: grid; grid-template-columns: 430px 1fr; align-items: center; padding: 0 72px 0 48px; box-sizing: border-box; }
+  .sheet::before { content: ""; position: absolute; inset: 24px; border: 1px solid var(--line); }
+  svg { width: 400px; height: 400px; }
+  .g { stroke: var(--line-2); stroke-width: 1.5; } .d { stroke-dasharray: 3 7; }
+  .i { stroke: var(--text); stroke-width: 6.5; } .b { fill: var(--accent); stroke: var(--accent); stroke-width: 3; } .e { fill: var(--text); }
+  h1 { margin: 0; font-family: var(--font-display); font-weight: 800; font-stretch: 75%; font-size: 132px; line-height: 0.9; letter-spacing: -0.01em; }
+  p { margin: 22px 0 0; font-size: 34px; line-height: 1.25; color: var(--text-2); max-width: 15em; }
+  .row { display: flex; gap: 14px; margin-top: 34px; }
+  .row img { width: 64px; height: 64px; object-fit: contain; }
+</style></head>
+<body><div class="sheet">
+  <svg viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g class="g"><circle cx="200" cy="200" r="172"/><path d="M28 200 H372"/><path d="M200 28 V372"/><circle class="d" cx="242" cy="238" r="44"/></g>
+    <g transform="translate(-24 2)"><g class="i">
+      <path d="M124 244 A136 136 0 0 0 314 236"/>
+      <path d="M314 236 A44 44 0 0 0 270 192 A27 27 0 0 0 243 219 A16 16 0 0 0 259 235 A10 10 0 0 0 269 225"/>
+      <path d="M314 236 C330 232 342 222 350 204"/>
+      <path d="M124 244 C98 216 102 188 132 170 C160 153 164 134 153 119"/>
+      <circle cx="150" cy="106" r="13"/></g>
+      <path class="b" d="M138 103 L102 112 L139 110 Z"/><circle class="e" cx="153" cy="103" r="2.6"/></g>
+    <path class="i" d="M92 300 H308"/>
+  </svg>
+  <div>
+    <h1>Vishwakarma</h1>
+    <p>Six AI tools that run a creator's channel, from the idea to the post.</p>
+    <div class="row">
+      <img src="../media/mascots/vidur.webp" alt=""><img src="../media/mascots/editkaro.webp" alt=""><img src="../media/mascots/clipkaro.webp" alt="">
+      <img src="../media/mascots/postkaro.webp" alt=""><img src="../media/mascots/designkaro.webp" alt="">
+    </div>
+  </div>
+</div></body></html>

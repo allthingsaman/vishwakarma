@@ -109,6 +109,21 @@
       });
     }
 
+    // ---------- Reveals: each section's heading once; the cards and the lines as their grid arrives ----------
+    const heads = gsap.utils.toArray("[data-reveal]");
+    heads.forEach((el) => ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => el.classList.add("is-in") }));
+    undo.push(() => heads.forEach((el) => el.classList.remove("is-in")));
+    const items = gsap.utils.toArray(".family__grid > li, .lines__list > li");
+    gsap.set(items, { opacity: 0, y: 16 });                     // DesignKaro's batch recipe: hidden before they arrive
+    ScrollTrigger.batch(items, {
+      start: "top 90%", once: true,
+      onEnter: (batch) => {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, overwrite: true, ease: "expo.out" });
+        const mascots = batch.map((c) => c.querySelector(".card__mascot")).filter(Boolean);
+        if (mascots.length) gsap.fromTo(mascots, { scale: 0.96 }, { scale: 1, duration: 0.6, stagger: 0.06, delay: 0.1, ease: "back.out(3)" });
+      },
+    });
+
     return () => { root.classList.remove("motion"); undo.forEach((f) => f()); };
   });
 
