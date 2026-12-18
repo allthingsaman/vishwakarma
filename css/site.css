@@ -53,7 +53,7 @@
 @keyframes drop-in { from { opacity: 0; transform: translateY(-0.5rem); } }
 
 /* ---------- The opening ---------- */
-.hero { padding-block: var(--space-2xl) var(--section); }
+.hero { padding-block: var(--space-2xl) calc(var(--section) / 2); }
 .hero__grid {
   display: grid; gap: var(--space-3xl) var(--space-2xl);
   grid-template-columns: minmax(0, 1fr);
@@ -283,26 +283,23 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 .cc__get > figcaption { margin-top: var(--space-xs); }
 
 /* The lines that don't move: seven promises, numbered large */
-.lines__list { display: grid; gap: var(--space-xl) var(--space-2xl); grid-template-columns: minmax(0, 1fr); }
-/* Seven lines, no lone one at the end: the first runs wide on two columns; on three, the last runs wide too */
-@media (min-width: 40rem) {
-  .lines__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lines__list > li:first-child { grid-column: span 2; }
-}
-@media (min-width: 64rem) {
-  .lines__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lines__list > li:last-child { grid-column: span 2; }
-}
+/* Set like the general notes on a drawing: one numbered line per row; on wide screens the number, the line
+   and what it means sit in three columns */
+.lines__list { display: grid; border-top: var(--rule) solid var(--line-2); }
 .lines__list li {
   display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-m); row-gap: var(--space-xs);
-  align-content: start; padding-top: var(--space-l); border-top: var(--rule) solid var(--line-2);
+  align-content: start; padding-block: var(--space-l); border-bottom: var(--rule) solid var(--line);
 }
 .lines__n {
   grid-row: span 2; font-family: var(--font-display); font-weight: 800; font-stretch: 75%;
-  font-size: var(--step-5); line-height: 0.8; color: var(--accent);
+  font-size: var(--step-5); line-height: 0.8; color: var(--accent); font-variant-numeric: tabular-nums;
 }
 .lines__list h3 { font-size: var(--step-2); }
 .lines__list p { color: var(--text-2); }
+@media (min-width: 60rem) {
+  .lines__list li { grid-template-columns: 4.5rem minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-xl); align-items: baseline; }
+  .lines__n { grid-row: auto; font-size: var(--step-4); }
+}
 
 /* Tulika AI, the next one */
 .tulika__grid { display: grid; gap: var(--space-2xl); }
@@ -390,7 +387,7 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
   border-bottom: var(--rule) solid var(--line); cursor: pointer;
 }
 .topic input { width: 1.125rem; height: 1.125rem; margin: 0; flex: none; }
-.topic:has(:checked) { color: var(--accent); }
+.topic:has(:checked) { font-weight: var(--weight-strong); }
 .trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .contact__send { display: grid; gap: var(--space-s); justify-items: start; }
 .contact__status:empty { display: none; }
