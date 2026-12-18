@@ -439,6 +439,12 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 .tool-hero__meta { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .tool-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-m) var(--space-xl); margin-top: var(--space-s); }
 .tool-hero__note { max-width: 30em; padding-top: var(--space-s); }
+figure:has(> .media-tag) { position: relative; }
+figure:has(> .media-tag) figcaption { contain: inline-size; } /* the caption wraps to the picture, so the figure is as wide as the picture */
+.media-tag {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; white-space: nowrap; padding: var(--space-3xs) var(--space-xs);
+  background: var(--bg-3); color: var(--text); font-size: var(--step--1); font-weight: var(--weight-strong); border-radius: var(--radius-1);
+}  /* on the blurred part, clear of the picture's own title */
 .media-frame :is(img, video) { width: 100%; height: auto; border-radius: var(--radius-2); outline: var(--rule) solid var(--line); background: var(--bg-2); }
 .media-frame > figcaption { margin-top: var(--space-xs); }
 
@@ -493,7 +499,7 @@ html.motion-wait .hero__title, html.motion-wait .mark, html.motion-wait [data-he
 .next__more { margin-top: var(--space-l); color: var(--text-2); }
 .tool-nav { border-top: var(--rule) solid var(--line); }
 .tool-nav ul { display: grid; gap: var(--space-l); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: var(--space-2xl); }
-.tool-nav li:last-child { text-align: end; }
+.tool-nav__next { grid-column: 2; text-align: end; }
 .tool-nav a {
   display: inline-grid; gap: var(--space-3xs); min-height: 2.75rem; text-decoration: none; color: var(--text);
 }

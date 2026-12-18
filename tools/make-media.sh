@@ -19,7 +19,8 @@ ff() { room; ffmpeg -loglevel error -nostdin -y "$@"; }
 
 # A GIF from a README → MP4 + poster. Keeps its size (800 px wide) and its frame rate.
 # The poster is the first frame, or the frame at <poster second> when one is given: for EditKaro's before-and-after
-# GIFs, the moment the edit side shows its effect best (the B-roll, the graphics, the photos), not his plain face.
+# GIFs, the moment the edit side shows its effect best (the B-roll, the graphics, the photos), not his plain face;
+# for ClipKaro's live clipping, the moment the posted clip appears.
 gif() {   # gif <source.gif> <name> [poster second]
   ff -i "$1" -an -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -movflags +faststart \
      -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos" "media/video/$2.mp4"
@@ -43,8 +44,10 @@ still() { # still <source> <name> <max width>
 }
 
 echo "videos from the READMEs"
-for g in hook-first two-people deep-clip live-clipping gameplay gameplay-friends compilation; do
-  gif "$VK/ClipKaro/docs/media/$g.gif" "clipkaro-$g"; done
+# live-clipping: its first frame is a half-empty panel ("The next clip is on its way"), so its poster is second 8,
+# where the posted clip shows beside the stream.
+for g in hook-first:0 two-people:0 deep-clip:0 live-clipping:8 gameplay:0 gameplay-friends:0 compilation:0; do
+  gif "$VK/ClipKaro/docs/media/${g%%:*}.gif" "clipkaro-${g%%:*}" "${g##*:}"; done
 for g in hero:0.95 clean-cut:3.47 broll:6.70 cold-open:6.19 graphics:5.07 words-behind:2.23 blur:0 gestures:1.91 photo-pile:5.18; do
   gif "$VK/EditKaro/docs/media/${g%%:*}.gif" "editkaro-${g%%:*}" "${g##*:}"; done
 gif "$VK/Vidur/docs/images/hero.gif" "vidur-posts"

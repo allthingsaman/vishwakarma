@@ -37,13 +37,15 @@ def video(name, label, caption, cls="feature__media", autoplay=True):
             </figure>'''
 
 
-def still(name, alt, caption, cls="feature__media", lead=False):
+def still(name, alt, caption, cls="feature__media", lead=False, tag=""):
     src = f"media/stills/{name}.webp"
     w, h = size(src)
     load = 'fetchpriority="high"' if lead else 'loading="lazy"'
     cap = f"\n              <figcaption>{caption}</figcaption>" if caption else ""
+    # A tag on the picture itself (for example "Numbers blurred"); the alt text already says it.
+    tag_html = f'\n              <span class="media-tag" aria-hidden="true">{tag}</span>' if tag else ""
     return f'''<figure class="{cls} media-frame">
-              <img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async">{cap}
+              <img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async">{tag_html}{cap}
             </figure>'''
 
 
@@ -246,14 +248,21 @@ def next_block(slug, items, hq_path):
 
 
 def tool_nav(slug):
+    # A line, not a loop: the first tool has no "Before it", the last (Tulika AI, planned) no "Next".
     i = ORDER.index(slug)
-    prev, nxt = ORDER[i - 1], ORDER[(i + 1) % len(ORDER)]
+    links = []
+    if i > 0:
+        prev = ORDER[i - 1]
+        links.append(f'<li><a href="{prev}.html"><small>Before it</small><strong translate="no">{NAMES[prev]}</strong></a></li>')
+    if i < len(ORDER) - 1:
+        nxt = ORDER[i + 1]
+        links.append(f'<li class="tool-nav__next"><a href="{nxt}.html"><small>Next in the family</small><strong translate="no">{NAMES[nxt]}</strong></a></li>')
+    items = "\n          ".join(links)
     return f'''
     <nav class="tool-nav" aria-label="The family, one tool after another">
       <div class="container">
         <ul role="list">
-          <li><a href="{prev}.html"><small>Before it</small><strong translate="no">{NAMES[prev]}</strong></a></li>
-          <li><a href="{nxt}.html"><small>Next in the family</small><strong translate="no">{NAMES[nxt]}</strong></a></li>
+          {items}
         </ul>
       </div>
     </nav>
@@ -467,7 +476,7 @@ pages[s] = (
            still("postkaro-post",
                  "PostKaro's page for one video: the clip on the left, and its YouTube, Instagram and Facebook cards beside it, each with its own title or caption, each marked Live",
                  "PostKaro on the owner's laptop: one clip, live on all three.", cls="tool-hero__media", lead=True))
-    + get_it(s, "In Claude Code, inside your ClipKaro folder, type:",
+    + get_it(s, "PostKaro works with ClipKaro, so install ClipKaro first. Then, in Claude Code, inside your ClipKaro folder, type:",
              [cmd("install PostKaro too"),
               say("By hand, in a terminal on a Mac (on Linux, type <code>python3</code> for <code>python3.13</code>):"),
               cmd("git clone https://github.com/allthingsaman/PostKaro.git\ncd PostKaro\npython3.13 install.py\npython3 run.py open")],
@@ -566,8 +575,8 @@ pages[s] = (
                   feature("Your numbers, and blunt advice",
                           ["The 7 AM update and the 9 AM report show where you stand and the one thing to do today.",
                            "He also rates video ideas from the numbers, writes a script pack for one, checks every new video after 72 hours, and looks back at the week on Sunday."],
-                          pair(still("vidur-7am", "The 7 AM update in Telegram: the idea for today, then the numbers behind it, blurred", "", cls="media-frame"),
-                               still("vidur-9am", "The 9 AM report in Telegram: the heading, then yesterday, the plan and the goal, blurred", "", cls="media-frame"),
+                          pair(still("vidur-7am", "The 7 AM update in Telegram: the idea for today, then the numbers behind it, blurred", "", cls="media-frame", tag="Numbers blurred"),
+                               still("vidur-9am", "The 9 AM report in Telegram: the heading, then yesterday, the plan and the goal, blurred", "", cls="media-frame", tag="Numbers blurred"),
                                "A morning in the owner's Telegram: the 7 AM update and the 9 AM report. His channel numbers are blurred here.")),
               ]) + "\n" + points([
                   ("Memes he makes and posts himself", "Five a day per page, written on a library of 500 templates. A judge picks the best, and below the bar the slot stays empty. Never a joke on a religion, caste or community."),
